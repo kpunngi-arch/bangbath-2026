@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANGBATH 2026 — รายชื่อสมาชิก &amp; ห้องสกอ</title>
+  <meta name="description" content="พื้นที่รวมรายชื่อสมาชิก BANGBATH 2026 แบ่งยศครบ 5 ระดับ พร้อมระบบอัปโหลดรูปภาพและห้องสกอ" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bb-bg: #08080a;
+      --bb-surface: #111114;
+      --bb-surface-2: #17171b;
+      --bb-surface-3: #1f1f24;
+      --bb-border: rgba(255, 255, 255, 0.10);
+      --bb-border-strong: rgba(255, 255, 255, 0.22);
+      --bb-text: #f5f5f5;
+      --bb-muted: #9ca3af;
+      --bb-subtle: #6b7280;
+      --bb-white: #ffffff;
+      --bb-black: #09090b;
+      --bb-ok: #d4f7dc;
+      --bb-ok-bg: rgba(34, 197, 94, 0.16);
+      --bb-ok-bd: rgba(34, 197, 94, 0.35);
+      --bb-warn: #fde68a;
+      --bb-warn-bg: rgba(234, 179, 8, 0.14);
+      --bb-warn-bd: rgba(234, 179, 8, 0.32);
+      --bb-danger: #fecaca;
+      --bb-danger-bg: rgba(239, 68, 68, 0.14);
+      --bb-danger-bd: rgba(239, 68, 68, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bb-bg);
+      color: var(--bb-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle monochrome ray backdrop inspired by BANGBATH ON TOP */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 75% at 62% 20%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(8, 8, 10, 0.94) 80%),
+        repeating-conic-gradient(from 200deg at 62% 14%, rgba(255, 255, 255, 0.035) 0deg 8deg, transparent 8deg 22deg),
+        linear-gradient(180deg, #161619 0%, #0b0b0d 62%, #08080a 100%);
+      border-bottom: 1px solid var(--bb-border);
+    }
+    .hero-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      pointer-events: none;
+      user-select: none;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.82;
+      color: rgba(255, 255, 255, 0.035);
+      font-size: clamp(68px, 16vw, 190px);
+      overflow: hidden;
+      padding-bottom: 12px;
+    }
+
+    .poster-card {
+      position: relative;
+      background:
+        radial-gradient(70% 80% at 50% 18%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(0, 0, 0, 0.92) 100%),
+        repeating-conic-gradient(from 0deg at 50% 15%, rgba(255, 255, 255, 0.05) 0deg 7deg, transparent 7deg 18deg),
+        #0c0c0f;
+      border: 1px solid var(--bb-border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-nav {
+      background: rgba(8, 8, 10, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--bb-border);
+    }
+
+    .bb-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%), var(--bb-surface);
+      border: 1px solid var(--bb-border);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .bb-card:hover {
+      border-color: var(--bb-border-strong);
+    }
+
+    .bb-input, .bb-select, .bb-textarea {
+      width: 100%;
+      background: var(--bb-surface-2);
+      border: 1px solid var(--bb-border);
+      color: var(--bb-text);
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .bb-input::placeholder, .bb-textarea::placeholder { color: #71717a; }
+    .bb-input:focus, .bb-select:focus, .bb-textarea:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: #1a1a1f;
+    }
+    .bb-select option {
+      background: #151519;
+      color: #f5f5f5;
+    }
+
+    .btn-primary {
+      background: var(--bb-white);
+      color: var(--bb-black);
+      font-weight: 700;
+      border: 1px solid var(--bb-white);
+      border-radius: 0.65rem;
+      padding: 0.62rem 1.05rem;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--bb-text);
+      border: 1px solid var(--bb-border);
+      border-radius: 0.65rem;
+      padding: 0.56rem 0.92rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--bb-border-strong);
+    }
+
+    .btn-danger {
+      background: var(--bb-danger-bg);
+      color: var(--bb-danger);
+      border: 1px solid var(--bb-danger-bd);
+      border-radius: 0.65rem;
+      padding: 0.5rem 0.82rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .btn-danger:hover { filter: brightness(1.12); }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--bb-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--bb-text);
+      white-space: nowrap;
+    }
+    .rank-pill[data-rank="หัวหน้าแก็ง"] {
+      background: #f5f5f5;
+      color: #09090b;
+      border-color: #f5f5f5;
+    }
+    .rank-pill[data-rank="รองหัวหน้าแก็ง"] {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .upload-zone {
+      border: 1.5px dashed rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 0.75rem;
+      padding: 0.9rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .display-title {
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #121216;
+      border: 1px solid var(--bb-border-strong);
+      border-radius: 1rem;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+      width: min(92vw, 420px);
+    }
+    .toast {
+      background: #19191f;
+      border: 1px solid var(--bb-border-strong);
+      color: var(--bb-text);
+      padding: 0.72rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .toast.success { border-color: var(--bb-ok-bd); color: var(--bb-ok); }
+    .toast.error { border-color: var(--bb-danger-bd); color: var(--bb-danger); }
+
+    .member-img-box {
+      aspect-ratio: 1 / 1;
+      background: #0d0d10;
+      overflow: hidden;
+      border-radius: 0.7rem;
+      border: 1px solid var(--bb-border);
+      position: relative;
+    }
+    .member-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .score-thumb {
+      aspect-ratio: 16 / 10;
+      background: #0d0d10;
+      border-radius: 0.6rem;
+      overflow: hidden;
+      border: 1px solid var(--bb-border);
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .score-thumb:hover {
+      transform: scale(1.02);
+      border-color: var(--bb-border-strong);
+    }
+    .score-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="font-black tracking-tight text-lg text-white whitespace-nowrap flex items-center gap-1">
+        BANGBATH<span class="text-xs font-semibold align-top text-zinc-400">®</span>
+      </a>
+
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap py-1">
+        <a href="#home" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm text-zinc-300 hover:text-white hover:bg-white/10 transition">หน้าหลัก</a>
+        <a href="#members" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm text-zinc-300 hover:text-white hover:bg-white/10 transition">รายชื่อสมาชิก</a>
+        <a href="#scores" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm text-zinc-300 hover:text-white hover:bg-white/10 transition">ห้องสกอ</a>
+        <button id="toggleAdminBtn" type="button" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold border transition whitespace-nowrap cursor-pointer"></button>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg">
+    <div class="hero-watermark" aria-hidden="true">
+      <span>BANGBATH</span>
+      <span>ONTOP</span>
+      <span>MYGODGANG</span>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+      <div class="md:col-span-7 space-y-5 min-w-0">
+        <p class="text-xs font-semibold tracking-[0.22em] text-zinc-400 uppercase">EST. 2026 · OFFICIAL DIRECTORY</p>
+        <h1 class="display-title text-5xl sm:text-7xl text-white">
+          BANGBATH<br />
+          <span class="text-zinc-400">ON TOP.</span>
+        </h1>
+        <p class="text-xs sm:text-sm font-bold tracking-[0.2em] text-zinc-200 uppercase">MYGODGANG · GODHELPUS</p>
+        <p class="text-sm sm:text-base text-zinc-300 max-w-md leading-relaxed">
+          พื้นที่รวมรายชื่อสมาชิก BANGBATH<br />
+          หนึ่งทีม หนึ่งตำนาน — YEAR 2026.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#members" class="btn-primary">เช็ครายชื่อทั้งหมด <span>↗</span></a>
+          <a href="#scores" class="btn-ghost">เข้าห้องสกอ <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="poster-card rounded-2xl p-6 sm:p-8 aspect-[4/3] flex flex-col items-center justify-center text-center">
+          <div class="text-xs tracking-[0.24em] text-zinc-300/80 uppercase mb-3">THE OFFICIAL 2026 ROSTER</div>
+          <div class="display-title text-3xl sm:text-4xl text-white leading-none space-y-1">
+            <div>BANGBATH</div>
+            <div class="text-zinc-300">ONTOP</div>
+            <div>MYGODGANG</div>
+            <div class="text-zinc-300">GODHELPUS</div>
+          </div>
+          <div class="mt-4 text-xs font-bold tracking-[0.2em] text-zinc-200 border border-white/25 rounded-full px-3 py-1">YEAR 2026.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16">
+
+    <!-- Member Directory Section -->
+    <section id="members" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.22em] text-zinc-400 uppercase mb-1.5">THE PEOPLE BEHIND THE NAME</p>
+          <h2 class="display-title text-3xl sm:text-5xl text-white">MEMBER <span class="text-zinc-400">LIST</span></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="totalMembersBadge" class="rank-pill">0 MEMBERS</span>
+          <span id="viewModeBadge" class="rank-pill"></span>
+        </div>
+      </div>
+
+      <!-- Rank Counts & Hierarchy Strip -->
+      <div class="flex flex-wrap items-center gap-2" id="rankSummaryBar"></div>
+
+      <!-- Controls Toolbar -->
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" class="bb-input pl-10" placeholder="ค้นหาชื่อสมาชิก หรือ ผลงาน..." />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="rankFilterSelect" class="bb-select w-auto min-w-[150px]" aria-label="กรองตามยศ">
+            <option value="ALL">แสดงทุกยศ</option>
+          </select>
+          <button id="addMemberBtn" type="button" class="btn-primary admin-only">+ เพิ่มสมาชิก</button>
+        </div>
+      </div>
+
+      <!-- Grouped Member List -->
+      <div id="memberGroupsContainer" class="space-y-9"></div>
+    </section>
+
+    <!-- Match Scores Room Section -->
+    <section id="scores" class="space-y-6 pt-4 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.22em] text-zinc-400 uppercase mb-1.5">BANGBATH MATCH ARCHIVE</p>
+          <h2 class="display-title text-3xl sm:text-5xl text-white">ห้องสกอ <span class="text-zinc-400">SCORES</span></h2>
+          <p class="text-sm text-zinc-400 mt-2">บันทึกผลการแข่งขัน คู่แข่ง และแนบรูปภาพสกอได้หลายรูปต่อแมตช์</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="totalMatchesBadge" class="rank-pill">0 MATCHES</span>
+          <button id="addMatchBtn" type="button" class="btn-primary admin-only">+ เพิ่มผลสกอ &amp; รูปภาพ</button>
+        </div>
+      </div>
+
+      <!-- Match List -->
+      <div id="matchesContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- Data Backup / Portability Section -->
+    <section class="bb-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">DATA BACKUP &amp; TRANSFER</p>
+        <h3 class="text-base font-bold text-white">สำรองข้อมูล / ย้ายข้ามเครื่อง</h3>
+        <p class="text-xs text-zinc-400">ส่งออกรายชื่อสมาชิก รูปภาพ และห้องสกอทั้งหมดเป็นไฟล์ JSON เก็บไว้ หรือนำเข้ากลับมาใช้งานเมื่อไรก็ได้</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="exportDataBtn" type="button" class="btn-ghost">ส่งออก JSON</button>
+        <label class="btn-ghost cursor-pointer mb-0">
+          นำเข้า JSON
+          <input id="importDataInput" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+        <button id="resetDemoBtn" type="button" class="btn-danger admin-only">รีเซ็ตเป็น 6 คนเดิม</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <div class="font-bold text-zinc-200 tracking-wide">BANGBATH®</div>
+      <div class="tracking-[0.16em] uppercase">MYGODGANG · GODHELPUS · 2026</div>
+      <div>BUILT FOR THE CREW.</div>
+    </div>
+  </footer>
+
+  <!-- Member Add/Edit Modal -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-panel p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">MEMBER CONTROL</p>
+          <h3 id="memberModalTitle" class="text-xl font-black text-white mt-0.5">เพิ่มสมาชิก</h3>
+        </div>
+        <button type="button" class="btn-ghost px-2.5 py-1.5" data-close-modal="memberModal">✕</button>
+      </div>
+
+      <form id="memberForm" class="space-y-4">
+        <input type="hidden" id="memberIdField" />
+
+        <div class="space-y-1.5">
+          <label for="memberNameField" class="block text-xs font-semibold text-zinc-300">ชื่อสมาชิก *</label>
+          <input id="memberNameField" type="text" class="bb-input" maxlength="100" required placeholder="กรอกชื่อสมาชิก..." />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="memberRankField" class="block text-xs font-semibold text-zinc-300">ยศ (ระดับสมาชิก) *</label>
+          <select id="memberRankField" class="bb-select" required></select>
+          <p class="text-xs text-zinc-400">ลำดับการแสดง: หัวหน้าแก็ง → รองหัวหน้าแก็ง → Test Pc → Test mb → สมาชิก (เรียงตามใครเข้ามาก่อนอยู่ก่อน)</p>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-zinc-300">รูปภาพสมาชิก (อัปโหลดจากเครื่อง หรือ ใส่ลิงก์)</label>
+          <div class="flex items-center gap-3">
+            <div class="w-20 h-20 rounded-xl overflow-hidden border border-white/15 bg-zinc-900 shrink-0">
+              <img id="memberPhotoPreview" alt="ตัวอย่างรูปสมาชิก" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-1 min-w-0 space-y-2">
+              <label class="upload-zone block text-xs text-zinc-200 font-semibold" id="memberUploadZone">
+                คลิกเพื่อเลือกรูปภาพจากเครื่อง / มือถือ
+                <span class="block text-xs font-normal text-zinc-400 mt-0.5">รองรับ JPG, PNG, WebP (บีบอัดให้อัตโนมัติ)</span>
+                <input id="memberPhotoFile" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="clearMemberPhotoBtn" type="button" class="btn-ghost py-1 px-2.5 text-xs">ลบรูป (ใช้รูปเริ่มต้น)</button>
+            </div>
+          </div>
+          <input id="memberPhotoUrlField" type="url" class="bb-input" placeholder="หรือวางลิงก์รูปภาพ https://... (ไม่ใส่ก็ได้)" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="memberAchievementsField" class="block text-xs font-semibold text-zinc-300">ผลงาน / ห้องที่ชนะ (ถ้ามี)</label>
+          <input id="memberAchievementsField" type="text" class="bb-input" maxlength="300" placeholder="เช่น แชมป์ห้อง ..." />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+          <button type="button" class="btn-ghost" data-close-modal="memberModal">ยกเลิก</button>
+          <button type="submit" class="btn-primary" id="memberSaveBtn">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Match Score Add/Edit Modal -->
+  <div id="matchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="matchModalTitle">
+    <div class="modal-panel p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">MATCH ARCHIVE CONTROL</p>
+          <h3 id="matchModalTitle" class="text-xl font-black text-white mt-0.5">เพิ่มผลสกอ &amp; รูปภาพ</h3>
+        </div>
+        <button type="button" class="btn-ghost px-2.5 py-1.5" data-close-modal="matchModal">✕</button>
+      </div>
+
+      <form id="matchForm" class="space-y-4">
+        <input type="hidden" id="matchIdField" />
+
+        <div class="space-y-1.5">
+          <label for="matchOpponentField" class="block text-xs font-semibold text-zinc-300">ชื่อทีม / คู่แข่ง *</label>
+          <input id="matchOpponentField" type="text" class="bb-input" maxlength="100" required placeholder="เช่น TEAM XYZ" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label for="matchScoreForField" class="block text-xs font-semibold text-zinc-300">คะแนน BANGBATH</label>
+            <input id="matchScoreForField" type="number" min="0" max="999" class="bb-input" value="0" required />
+          </div>
+          <div class="space-y-1.5">
+            <label for="matchScoreAgainstField" class="block text-xs font-semibold text-zinc-300">คะแนนคู่แข่ง</label>
+            <input id="matchScoreAgainstField" type="number" min="0" max="999" class="bb-input" value="0" required />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="matchDateField" class="block text-xs font-semibold text-zinc-300">วันที่แข่งขัน</label>
+          <input id="matchDateField" type="date" class="bb-input" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="matchNoteField" class="block text-xs font-semibold text-zinc-300">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
+          <textarea id="matchNoteField" rows="2" class="bb-textarea" maxlength="400" placeholder="เช่น รอบชิงชนะเลิศ / ห้องที่แข่ง..."></textarea>
+        </div>
+
+        <!-- Multiple Score Images Upload -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-zinc-300">รูปภาพห้องสกอ (เพิ่มได้หลายรูป)</label>
+          <label class="upload-zone block text-xs text-zinc-200 font-semibold" id="matchUploadZone">
+            คลิกเพื่ออัปโหลดรูปภาพสกอ (เลือกได้หลายรูปพร้อมกัน)
+            <span class="block text-xs font-normal text-zinc-400 mt-0.5">รองรับ JPG, PNG, WebP (บีบอัดให้อัตโนมัติ)</span>
+            <input id="matchImagesFile" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+
+          <div class="flex gap-2">
+            <input id="matchImageUrlInput" type="url" class="bb-input flex-1" placeholder="หรือวางลิงก์รูปภาพ https://... แล้วกดเพิ่ม" />
+            <button id="addMatchImageUrlBtn" type="button" class="btn-ghost shrink-0">+ เพิ่มลิงก์</button>
+          </div>
+
+          <div id="matchImagesPreviewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+          <button type="button" class="btn-ghost" data-close-modal="matchModal">ยกเลิก</button>
+          <button type="submit" class="btn-primary">บันทึกผลสกอ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่">
+    <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
+      <button type="button" id="lightboxCloseBtn" class="btn-ghost self-end bg-black/70">ปิด ✕</button>
+      <div class="relative w-full flex items-center justify-center">
+        <button type="button" id="lightboxPrevBtn" class="btn-ghost bg-black/70 mr-2 shrink-0" aria-label="รูปก่อนหน้า">‹</button>
+        <img id="lightboxImg" src="" alt="รูปสกอขยายใหญ่" class="max-h-[75vh] max-w-full rounded-xl border border-white/20 object-contain bg-black" />
+        <button type="button" id="lightboxNextBtn" class="btn-ghost bg-black/70 ml-2 shrink-0" aria-label="รูปถัดไป">›</button>
+      </div>
+      <div id="lightboxCaption" class="text-xs text-zinc-300"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "bangbath_2026_state_v1";
+
+      // Exact rank hierarchy requested by user
+      const RANKS = [
+        "หัวหน้าแก็ง",
+        "รองหัวหน้าแก็ง",
+        "Test Pc",
+        "Test mb",
+        "สมาชิก"
+      ];
+
+      const RANK_ICONS = {
+        "หัวหน้าแก็ง": '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>',
+        "รองหัวหน้าแก็ง": '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        "Test Pc": '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+        "Test mb": '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+        "สมาชิก": '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+      };
+
+      // Self-contained monochrome SVG default avatar (zero external dependency)
+      const DEFAULT_AVATAR = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#3a3a42"/>
+              <stop offset="55%" stop-color="#17171b"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#g)"/>
+          <g fill="rgba(255,255,255,0.06)">
+            <polygon points="200,40 40,400 95,400"/>
+            <polygon points="200,40 165,400 235,400"/>
+            <polygon points="200,40 305,400 360,400"/>
+          </g>
+          <rect x="24" y="24" width="352" height="352" rx="18" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <text x="200" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="-2">BANGBATH</text>
+          <text x="200" y="218" text-anchor="middle" fill="#d4d4d8" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="-1">ON TOP</text>
+          <text x="200" y="256" text-anchor="middle" fill="#a1a1aa" font-family="Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="4">MYGODGANG · 2026</text>
+        </svg>`
+      );
+
+      // Existing 6 members from BANGBATH 2026
+      function createInitialState() {
+        const base = new Date("2026-01-01T10:00:00Z").getTime();
+        const names = [
+          "LoveYouNamoo",
+          "Natthawut923",
+          "Zang BangBath",
+          "Nobitaku01",
+          "Worapotkub",
+          "sxranrxtzq"
+        ];
+        return {
+          members: names.map((name, idx) => ({
+            id: "mem_" + (idx + 1) + "_" + name.replace(/\s+/g, "_").toLowerCase(),
+            name,
+            rank: "สมาชิก",
+            photo: "",
+            achievements: "",
+            createdAt: base + idx * 60000
+          })),
+          matches: [],
+          isAdmin: true
+        };
+      }
+
+      function normalizeRank(r) {
+        const val = String(r || "").trim();
+        if (RANKS.includes(val)) return val;
+        if (val === "หัวแก๊ง" || val === "หัวหน้าแก๊ง") return "หัวหน้าแก็ง";
+        if (val === "รองแก๊ง" || val === "รองหัวหน้าแก๊ง") return "รองหัวหน้าแก็ง";
+        if (val.toLowerCase() === "test pc") return "Test Pc";
+        if (val.toLowerCase() === "test mb") return "Test mb";
+        return "สมาชิก";
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.members)) return createInitialState();
+          return {
+            members: parsed.members.map((m, idx) => ({
+              id: m.id || ("mem_" + Date.now() + "_" + idx),
+              name: String(m.name || "").trim() || "ไม่มีชื่อ",
+              rank: normalizeRank(m.rank || m.member_level),
+              photo: m.photo || m.photo_url || "",
+              achievements: m.achievements || "",
+              createdAt: Number(m.createdAt) || (Date.now() + idx)
+            })),
+            matches: Array.isArray(parsed.matches) ? parsed.matches.map((mt, idx) => ({
+              id: mt.id || ("match_" + Date.now() + "_" + idx),
+              opponent: String(mt.opponent || "คู่แข่ง"),
+              scoreFor: Number(mt.scoreFor ?? mt.score_for ?? 0),
+              scoreAgainst: Number(mt.scoreAgainst ?? mt.score_against ?? 0),
+              playedOn: mt.playedOn || mt.played_on || "",
+              note: mt.note || "",
+              images: Array.isArray(mt.images) ? mt.images.filter(Boolean) : (mt.image_url ? [mt.image_url] : []),
+              createdAt: Number(mt.createdAt) || (Date.now() - idx)
+            })) : [],
+            isAdmin: typeof parsed.isAdmin === "boolean" ? parsed.isAdmin : true
+          };
+        } catch {
+          return createInitialState();
+        }
+      }
+
+      let state = loadState();
+      let draftMemberPhotoData = ""; // compressed data URL when uploading file
+      let draftMatchImages = [];     // array of data URLs or http URLs
+      let lightboxImages = [];
+      let lightboxIndex = 0;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (err) {
+          showToast("พื้นที่จัดเก็บในเบราว์เซอร์เต็ม — แนะนำให้ลบรูปเก่าบางส่วนหรือกดส่งออก JSON สำรองไว้", "error");
+          return false;
+        }
+      }
+
+      function showToast(message, type = "info") {
+        const wrap = document.getElementById("toastWrap");
+        const el = document.createElement("div");
+        el.className = "toast " + (type === "success" ? "success" : type === "error" ? "error" : "");
+        el.textContent = message;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = "opacity 0.25s ease";
+          el.style.opacity = "0";
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      function escHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function compressImageFile(file, maxSize = 900, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith("image/")) {
+            reject(new Error("กรุณาเลือกไฟล์รูปภาพเท่านั้น"));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("อ่านไฟล์ไม่สำเร็จ"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("ไฟล์รูปภาพไม่ถูกต้อง"));
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSize || h > maxSize) {
+                if (w >= h) {
+                  h = Math.round((h * maxSize) / w);
+                  w = maxSize;
+                } else {
+                  w = Math.round((w * maxSize) / h);
+                  h = maxSize;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              try {
+                const webp = canvas.toDataURL("image/webp", quality);
+                if (webp.startsWith("data:image/webp")) {
+                  resolve(webp);
+                } else {
+                  resolve(canvas.toDataURL("image/jpeg", quality));
+                }
+              } catch {
+                resolve(canvas.toDataURL("image/jpeg", quality));
+              }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function populateRankSelects() {
+        const filterSel = document.getElementById("rankFilterSelect");
+        const memberSel = document.getElementById("memberRankField");
+        filterSel.innerHTML = `<option value="ALL">แสดงทุกยศ</option>` +
+          RANKS.map(r => `<option value="${escHtml(r)}">${escHtml(r)}</option>`).join("");
+        memberSel.innerHTML = RANKS.map(r => `<option value="${escHtml(r)}">${escHtml(r)}</option>`).join("");
+      }
+
+      function renderAdminMode() {
+        const btn = document.getElementById("toggleAdminBtn");
+        const badge = document.getElementById("viewModeBadge");
+        if (state.isAdmin) {
+          btn.textContent = "โหมดแอดมิน: เปิด";
+          btn.className = "ml-1 px-3 py-1.5 rounded-lg text-xs font-bold border border-white bg-white text-black transition whitespace-nowrap cursor-pointer";
+          badge.innerHTML = "ADMIN EDIT MODE";
+          badge.style.background = "rgba(255,255,255,0.14)";
+          badge.style.color = "#fff";
+        } else {
+          btn.textContent = "โหมดดูอย่างเดียว";
+          btn.className = "ml-1 px-3 py-1.5 rounded-lg text-xs font-bold border border-white/20 bg-white/5 text-zinc-200 hover:bg-white/10 transition whitespace-nowrap cursor-pointer";
+          badge.innerHTML = "VIEW ONLY";
+          badge.style.background = "rgba(255,255,255,0.05)";
+          badge.style.color = "#a1a1aa";
+        }
+        document.querySelectorAll(".admin-only").forEach(el => {
+          el.classList.toggle("hidden", !state.isAdmin);
+        });
+      }
+
+      function renderMembers() {
+        const query = document.getElementById("searchInput").value.trim().toLocaleLowerCase();
+        const filterRank = document.getElementById("rankFilterSelect").value;
+        const container = document.getElementById("memberGroupsContainer");
+        const summaryBar = document.getElementById("rankSummaryBar");
+
+        document.getElementById("totalMembersBadge").textContent = `${state.members.length} MEMBERS`;
+
+        // Summary pills for all 5 ranks
+        summaryBar.innerHTML = RANKS.map(rank => {
+          const count = state.members.filter(m => m.rank === rank).length;
+          return `<button type="button" data-quick-rank="${escHtml(rank)}" class="rank-pill cursor-pointer hover:opacity-85 transition" data-rank="${escHtml(rank)}">
+            ${RANK_ICONS[rank] || ""}
+            <span>${escHtml(rank)}</span>
+            <span class="opacity-70 font-mono">(${count})</span>
+          </button>`;
+        }).join("");
+
+        summaryBar.querySelectorAll("[data-quick-rank]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-quick-rank");
+            const sel = document.getElementById("rankFilterSelect");
+            sel.value = sel.value === target ? "ALL" : target;
+            renderMembers();
+          });
+        });
+
+        const filtered = state.members
+          .filter(m => {
+            if (filterRank !== "ALL" && m.rank !== filterRank) return false;
+            if (!query) return true;
+            return m.name.toLocaleLowerCase().includes(query) ||
+              (m.achievements || "").toLocaleLowerCase().includes(query) ||
+              m.rank.toLocaleLowerCase().includes(query);
+          })
+          .sort((a, b) => a.createdAt - b.createdAt); // Oldest join first, unlimited
+
+        let html = "";
+        RANKS.forEach(rank => {
+          if (filterRank !== "ALL" && filterRank !== rank) return;
+          const rows = filtered.filter(m => m.rank === rank);
+          if (rows.length === 0 && !state.isAdmin) return;
+          if (rows.length === 0 && filterRank === "ALL" && query) return;
+
+          html += `<section class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <span class="text-white">${RANK_ICONS[rank] || ""}</span>
+                <h3 class="text-lg sm:text-xl font-black text-white tracking-tight">${escHtml(rank)}</h3>
+                <span class="text-xs font-semibold text-zinc-400">${rows.length} คน</span>
+              </div>
+              ${rank === "สมาชิก" ? `<span class="text-xs text-zinc-400">เรียงตามลำดับเข้าก่อน → หลัง (ไม่จำกัด)</span>` : ""}
+            </div>`;
+
+          if (rows.length === 0) {
+            html += `<div class="rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-5 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
+              <span>ยังไม่มีสมาชิกในยศ <strong>${escHtml(rank)}</strong> — กดเปลี่ยนยศที่การ์ดสมาชิกหรือกดเพิ่มสมาชิกใหม่ได้เลย</span>
+              <button type="button" class="btn-ghost text-xs py-1 px-2.5" data-add-rank="${escHtml(rank)}">+ เพิ่มเข้ายศนี้</button>
+            </div>`;
+          } else {
+            html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">`;
+            rows.forEach((m, index) => {
+              const avatarSrc = m.photo ? m.photo : DEFAULT_AVATAR;
+              const orderLabel = rank === "สมาชิก" ? `#${index + 1}` : "";
+              html += `<article class="bb-card rounded-2xl p-3.5 flex flex-col gap-3">
+                <div class="flex gap-3.5 items-start">
+                  <div class="member-img-box w-20 h-20 sm:w-24 sm:h-24 shrink-0 cursor-zoom-in" data-preview-photo="${escHtml(avatarSrc)}" data-preview-caption="${escHtml(m.name)} (${escHtml(m.rank)})">
+                    <img src="${escHtml(avatarSrc)}" alt="${escHtml(m.name)}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_AVATAR}'" />
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="rank-pill text-[12px] py-0.5 px-2" data-rank="${escHtml(rank)}">${escHtml(rank)}</span>
+                      ${orderLabel ? `<span class="text-xs font-mono text-zinc-500">${orderLabel}</span>` : ""}
+                    </div>
+                    <h4 class="text-base font-extrabold text-white truncate pt-0.5" title="${escHtml(m.name)}">${escHtml(m.name)}</h4>
+                    ${m.achievements ? `<p class="text-xs text-zinc-300 break-words">🏆 ${escHtml(m.achievements)}</p>` : `<p class="text-xs text-zinc-500">BANGBATH 2026</p>`}
+                  </div>
+                </div>
+
+                ${state.isAdmin ? `
+                <div class="pt-2.5 border-t border-white/10 flex items-center gap-2">
+                  <select class="bb-select py-1.5 px-2 text-xs flex-1 min-w-0" aria-label="เปลี่ยนยศของ ${escHtml(m.name)}" data-quick-change-rank="${escHtml(m.id)}">
+                    ${RANKS.map(r => `<option value="${escHtml(r)}" ${r === m.rank ? "selected" : ""}>${escHtml(r)}</option>`).join("")}
+                  </select>
+                  <button type="button" class="btn-ghost py-1.5 px-2.5 text-xs shrink-0" data-edit-member="${escHtml(m.id)}">แก้ไข</button>
+                  <button type="button" class="btn-danger py-1.5 px-2.5 text-xs shrink-0" data-delete-member="${escHtml(m.id)}">ลบ</button>
+                </div>` : ""}
+              </article>`;
+            });
+            html += `</div>`;
+          }
+          html += `</section>`;
+        });
+
+        if (!html) {
+          html = `<div class="bb-card rounded-2xl p-10 text-center space-y-2">
+            <p class="text-base font-bold text-white">ไม่พบรายชื่อที่ค้นหา</p>
+            <p class="text-xs text-zinc-400">ลองเปลี่ยนคำค้นหาหรือตัวกรองยศ</p>
+          </div>`;
+        }
+
+        container.innerHTML = html;
+
+        // Attach handlers
+        container.querySelectorAll("[data-quick-change-rank]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const id = sel.getAttribute("data-quick-change-rank");
+            const newRank = normalizeRank(sel.value);
+            const target = state.members.find(m => m.id === id);
+            if (!target) return;
+            target.rank = newRank;
+            saveState();
+            renderMembers();
+            showToast(`เปลี่ยนยศ "${target.name}" เป็น "${newRank}" แล้ว`, "success");
+          });
+        });
+
+        container.querySelectorAll("[data-edit-member]").forEach(btn => {
+          btn.addEventListener("click", () => openMemberModal(btn.getAttribute("data-edit-member")));
+        });
+
+        container.querySelectorAll("[data-delete-member]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-member");
+            const target = state.members.find(m => m.id === id);
+            if (!target) return;
+            if (!confirm(`ต้องการลบสมาชิก "${target.name}" ออกจากรายชื่อใช่หรือไม่?`)) return;
+            state.members = state.members.filter(m => m.id !== id);
+            saveState();
+            renderMembers();
+            showToast(`ลบ "${target.name}" เรียบร้อยแล้ว`, "success");
+          });
+        });
+
+        container.querySelectorAll("[data-add-rank]").forEach(btn => {
+          btn.addEventListener("click", () => openMemberModal(null, btn.getAttribute("data-add-rank")));
+        });
+
+        container.querySelectorAll("[data-preview-photo]").forEach(box => {
+          box.addEventListener("click", () => {
+            openLightbox([box.getAttribute("data-preview-photo")], 0, box.getAttribute("data-preview-caption"));
+          });
+        });
+      }
+
+      function renderMatches() {
+        const container = document.getElementById("matchesContainer");
+        document.getElementById("totalMatchesBadge").textContent = `${state.matches.length} MATCHES`;
+
+        const sorted = [...state.matches].sort((a, b) => b.createdAt - a.createdAt);
+
+        if (sorted.length === 0) {
+          container.innerHTML = `<div class="bb-card rounded-2xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 mx-auto flex items-center justify-center text-zinc-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">ยังไม่มีประวัติการแข่งขัน</h3>
+            <p class="text-sm text-zinc-400">กดปุ่ม “+ เพิ่มผลสกอ &amp; รูปภาพ” เพื่อบันทึกผลการแข่งขันและแนบรูปภาพสกอได้หลายรูป</p>
+            ${state.isAdmin ? `<button type="button" class="btn-primary mt-1" id="emptyAddMatchBtn">+ เพิ่มผลสกอแรก</button>` : ""}
+          </div>`;
+          const emptyBtn = document.getElementById("emptyAddMatchBtn");
+          if (emptyBtn) emptyBtn.addEventListener("click", () => openMatchModal(null));
+          return;
+        }
+
+        container.innerHTML = sorted.map(mt => {
+          const outcome = mt.scoreFor > mt.scoreAgainst
+            ? { label: "VICTORY · ชนะ", bg: "var(--bb-ok-bg)", bd: "var(--bb-ok-bd)", col: "var(--bb-ok)" }
+            : mt.scoreFor === mt.scoreAgainst
+              ? { label: "DRAW · เสมอ", bg: "var(--bb-warn-bg)", bd: "var(--bb-warn-bd)", col: "var(--bb-warn)" }
+              : { label: "DEFEAT · แพ้", bg: "var(--bb-danger-bg)", bd: "var(--bb-danger-bd)", col: "var(--bb-danger)" };
+
+          const dateText = mt.playedOn
+            ? new Date(mt.playedOn + "T00:00:00").toLocaleDateString("th-TH", { year: "numeric", month: "short", day: "numeric" })
+            : "MATCH RESULT";
+
+          const imagesHtml = (mt.images && mt.images.length > 0)
+            ? `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-2">
+                ${mt.images.map((src, idx) => `
+                  <div class="score-thumb" data-match-id="${escHtml(mt.id)}" data-img-index="${idx}">
+                    <img src="${escHtml(src)}" alt="รูปสกอ BANGBATH vs ${escHtml(mt.opponent)} #${idx + 1}" loading="lazy" />
+                  </div>`).join("")}
+              </div>`
+            : `<p class="text-xs text-zinc-500 pt-1">ยังไม่มีรูปภาพแนบในแมตช์นี้</p>`;
+
+          return `<article class="bb-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                <span class="font-semibold text-zinc-300">${escHtml(dateText)}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-bold text-[12px]" style="background:${outcome.bg};border:1px solid ${outcome.bd};color:${outcome.col};">${outcome.label}</span>
+              </div>
+              ${state.isAdmin ? `<div class="flex items-center gap-2">
+                <button type="button" class="btn-ghost py-1 px-2.5 text-xs" data-edit-match="${escHtml(mt.id)}">แก้ไข / เพิ่มรูป</button>
+                <button type="button" class="btn-danger py-1 px-2.5 text-xs" data-delete-match="${escHtml(mt.id)}">ลบ</button>
+              </div>` : ""}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3">
+              <strong class="text-base sm:text-xl font-black text-white tracking-tight">BANGBATH</strong>
+              <span class="font-mono text-2xl sm:text-3xl font-black text-white tracking-wider">${mt.scoreFor} <span class="text-zinc-500">:</span> ${mt.scoreAgainst}</span>
+              <strong class="text-base sm:text-xl font-black text-zinc-200 tracking-tight">${escHtml(mt.opponent)}</strong>
+            </div>
+
+            ${mt.note ? `<p class="text-sm text-zinc-300">${escHtml(mt.note)}</p>` : ""}
+
+            ${imagesHtml}
+          </article>`;
+        }).join("");
+
+        container.querySelectorAll("[data-edit-match]").forEach(btn => {
+          btn.addEventListener("click", () => openMatchModal(btn.getAttribute("data-edit-match")));
+        });
+        container.querySelectorAll("[data-delete-match]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-match");
+            if (!confirm("ต้องการลบผลสกอนี้ใช่หรือไม่?")) return;
+            state.matches = state.matches.filter(m => m.id !== id);
+            saveState();
+            renderMatches();
+            showToast("ลบผลสกอแล้ว", "success");
+          });
+        });
+        container.querySelectorAll("[data-match-id]").forEach(thumb => {
+          thumb.addEventListener("click", () => {
+            const id = thumb.getAttribute("data-match-id");
+            const idx = Number(thumb.getAttribute("data-img-index")) || 0;
+            const mt = state.matches.find(m => m.id === id);
+            if (!mt || !mt.images.length) return;
+            openLightbox(mt.images, idx, `BANGBATH ${mt.scoreFor} : ${mt.scoreAgainst} ${mt.opponent} (${idx + 1}/${mt.images.length})`);
+          });
+        });
+      }
+
+      // Modal Helpers
+      function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+      function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.add("hidden");
+        });
+      });
+
+      // Member Modal Logic
+      function openMemberModal(memberId = null, defaultRank = "สมาชิก") {
+        const form = document.getElementById("memberForm");
+        form.reset();
+        const title = document.getElementById("memberModalTitle");
+        const idField = document.getElementById("memberIdField");
+        const nameField = document.getElementById("memberNameField");
+        const rankField = document.getElementById("memberRankField");
+        const urlField = document.getElementById("memberPhotoUrlField");
+        const achField = document.getElementById("memberAchievementsField");
+        const preview = document.getElementById("memberPhotoPreview");
+
+        draftMemberPhotoData = "";
+
+        if (memberId) {
+          const m = state.members.find(x => x.id === memberId);
+          if (!m) return;
+          title.textContent = "แก้ไขสมาชิก";
+          idField.value = m.id;
+          nameField.value = m.name;
+          rankField.value = m.rank;
+          achField.value = m.achievements || "";
+          if (m.photo && m.photo.startsWith("data:")) {
+            draftMemberPhotoData = m.photo;
+            urlField.value = "";
+            preview.src = m.photo;
+          } else {
+            urlField.value = m.photo || "";
+            preview.src = m.photo || DEFAULT_AVATAR;
+          }
+        } else {
+          title.textContent = "เพิ่มสมาชิกใหม่";
+          idField.value = "";
+          rankField.value = normalizeRank(defaultRank);
+          preview.src = DEFAULT_AVATAR;
+        }
+        openModal("memberModal");
+        setTimeout(() => nameField.focus(), 60);
+      }
+
+      document.getElementById("memberPhotoFile").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 720, 0.8);
+          draftMemberPhotoData = dataUrl;
+          document.getElementById("memberPhotoUrlField").value = "";
+          document.getElementById("memberPhotoPreview").src = dataUrl;
+          showToast("อัปโหลดรูปภาพพร้อมบันทึกแล้ว", "success");
+        } catch (err) {
+          showToast(err.message || "อัปโหลดรูปไม่สำเร็จ", "error");
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("memberPhotoUrlField").addEventListener("input", (e) => {
+        const url = e.target.value.trim();
+        if (url) {
+          draftMemberPhotoData = "";
+          document.getElementById("memberPhotoPreview").src = url;
+        } else if (!draftMemberPhotoData) {
+          document.getElementById("memberPhotoPreview").src = DEFAULT_AVATAR;
+        }
+      });
+
+      document.getElementById("clearMemberPhotoBtn").addEventListener("click", () => {
+        draftMemberPhotoData = "";
+        document.getElementById("memberPhotoUrlField").value = "";
+        document.getElementById("memberPhotoPreview").src = DEFAULT_AVATAR;
+      });
+
+      document.getElementById("memberForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("memberIdField").value;
+        const name = document.getElementById("memberNameField").value.trim();
+        const rank = normalizeRank(document.getElementById("memberRankField").value);
+        const urlPhoto = document.getElementById("memberPhotoUrlField").value.trim();
+        const photo = draftMemberPhotoData || urlPhoto || "";
+        const achievements = document.getElementById("memberAchievementsField").value.trim();
+
+        if (!name) {
+          showToast("กรุณากรอกชื่อสมาชิก", "error");
+          return;
+        }
+
+        if (id) {
+          const target = state.members.find(m => m.id === id);
+          if (target) {
+            target.name = name;
+            target.rank = rank;
+            target.photo = photo;
+            target.achievements = achievements;
+          }
+          saveState();
+          renderMembers();
+          closeModal("memberModal");
+          showToast(`อัปเดต "${name}" (ยศ ${rank}) เรียบร้อยแล้ว`, "success");
+        } else {
+          state.members.push({
+            id: "mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            name,
+            rank,
+            photo,
+            achievements,
+            createdAt: Date.now()
+          });
+          saveState();
+          renderMembers();
+          closeModal("memberModal");
+          showToast(`เพิ่ม "${name}" (ยศ ${rank}) เรียบร้อยแล้ว`, "success");
+        }
+      });
+
+      // Match Modal Logic
+      function renderDraftMatchImages() {
+        const grid = document.getElementById("matchImagesPreviewGrid");
+        if (draftMatchImages.length === 0) {
+          grid.innerHTML = `<p class="col-span-full text-xs text-zinc-500">ยังไม่ได้เลือกรูปภาพ</p>`;
+          return;
+        }
+        grid.innerHTML = draftMatchImages.map((src, idx) => `
+          <div class="relative aspect-square rounded-lg overflow-hidden border border-white/15 bg-black">
+            <img src="${escHtml(src)}" alt="รูปที่ ${idx + 1}" class="w-full h-full object-cover" />
+            <button type="button" data-remove-draft-img="${idx}" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/80 text-white text-xs font-bold border border-white/30 cursor-pointer flex items-center justify-center" aria-label="ลบรูปที่ ${idx + 1}">✕</button>
+          </div>`).join("");
+
+        grid.querySelectorAll("[data-remove-draft-img]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-remove-draft-img"));
+            draftMatchImages.splice(idx, 1);
+            renderDraftMatchImages();
+          });
+        });
+      }
+
+      function openMatchModal(matchId = null) {
+        const form = document.getElementById("matchForm");
+        form.reset();
+        const title = document.getElementById("matchModalTitle");
+        const idField = document.getElementById("matchIdField");
+        const oppField = document.getElementById("matchOpponentField");
+        const sfField = document.getElementById("matchScoreForField");
+        const saField = document.getElementById("matchScoreAgainstField");
+        const dateField = document.getElementById("matchDateField");
+        const noteField = document.getElementById("matchNoteField");
+
+        draftMatchImages = [];
+
+        if (matchId) {
+          const mt = state.matches.find(m => m.id === matchId);
+          if (!mt) return;
+          title.textContent = "แก้ไขผลสกอ & รูปภาพ";
+          idField.value = mt.id;
+          oppField.value = mt.opponent;
+          sfField.value = mt.scoreFor;
+          saField.value = mt.scoreAgainst;
+          dateField.value = mt.playedOn || "";
+          noteField.value = mt.note || "";
+          draftMatchImages = [...(mt.images || [])];
+        } else {
+          title.textContent = "เพิ่มผลสกอ & รูปภาพ";
+          idField.value = "";
+          dateField.value = new Date().toISOString().slice(0, 10);
+        }
+
+        renderDraftMatchImages();
+        openModal("matchModal");
+        setTimeout(() => oppField.focus(), 60);
+      }
+
+      document.getElementById("matchImagesFile").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let added = 0;
+        for (const file of files) {
+          try {
+            const dataUrl = await compressImageFile(file, 1100, 0.78);
+            draftMatchImages.push(dataUrl);
+            added++;
+          } catch (err) {
+            showToast(err.message || "อัปโหลดบางรูปไม่สำเร็จ", "error");
+          }
+        }
+        renderDraftMatchImages();
+        if (added > 0) showToast(`เพิ่มรูปภาพสกอแล้ว ${added} รูป`, "success");
+        e.target.value = "";
+      });
+
+      document.getElementById("addMatchImageUrlBtn").addEventListener("click", () => {
+        const input = document.getElementById("matchImageUrlInput");
+        const url = input.value.trim();
+        if (!url) return;
+        if (!/^https?:\/\//i.test(url)) {
+          showToast("กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://", "error");
+          return;
+        }
+        draftMatchImages.push(url);
+        input.value = "";
+        renderDraftMatchImages();
+        showToast("เพิ่มลิงก์รูปภาพแล้ว", "success");
+      });
+
+      document.getElementById("matchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("matchIdField").value;
+        const opponent = document.getElementById("matchOpponentField").value.trim();
+        const scoreFor = Math.max(0, Math.min(999, parseInt(document.getElementById("matchScoreForField").value, 10) || 0));
+        const scoreAgainst = Math.max(0, Math.min(999, parseInt(document.getElementById("matchScoreAgainstField").value, 10) || 0));
+        const playedOn = document.getElementById("matchDateField").value;
+        const note = document.getElementById("matchNoteField").value.trim();
+
+        if (!opponent) {
+          showToast("กรุณากรอกชื่อทีม / คู่แข่ง", "error");
+          return;
+        }
+
+        if (id) {
+          const mt = state.matches.find(m => m.id === id);
+          if (mt) {
+            mt.opponent = opponent;
+            mt.scoreFor = scoreFor;
+            mt.scoreAgainst = scoreAgainst;
+            mt.playedOn = playedOn;
+            mt.note = note;
+            mt.images = [...draftMatchImages];
+          }
+          saveState();
+          renderMatches();
+          closeModal("matchModal");
+          showToast("บันทึกการแก้ไขผลสกอแล้ว", "success");
+        } else {
+          state.matches.push({
+            id: "match_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            opponent,
+            scoreFor,
+            scoreAgainst,
+            playedOn,
+            note,
+            images: [...draftMatchImages],
+            createdAt: Date.now()
+          });
+          saveState();
+          renderMatches();
+          closeModal("matchModal");
+          showToast("เพิ่มผลสกอ & รูปภาพเรียบร้อยแล้ว", "success");
+        }
+      });
+
+      // Lightbox
+      function openLightbox(images, index = 0, caption = "") {
+        lightboxImages = images;
+        lightboxIndex = index;
+        updateLightbox(caption);
+        openModal("lightboxModal");
+      }
+
+      function updateLightbox(customCaption = "") {
+        const img = document.getElementById("lightboxImg");
+        const cap = document.getElementById("lightboxCaption");
+        const prev = document.getElementById("lightboxPrevBtn");
+        const next = document.getElementById("lightboxNextBtn");
+        img.src = lightboxImages[lightboxIndex] || "";
+        cap.textContent = customCaption || `${lightboxIndex + 1} / ${lightboxImages.length}`;
+        const showNav = lightboxImages.length > 1;
+        prev.style.visibility = showNav ? "visible" : "hidden";
+        next.style.visibility = showNav ? "visible" : "hidden";
+      }
+
+      document.getElementById("lightboxCloseBtn").addEventListener("click", () => closeModal("lightboxModal"));
+      document.getElementById("lightboxPrevBtn").addEventListener("click", () => {
+        if (lightboxImages.length < 2) return;
+        lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        updateLightbox();
+      });
+      document.getElementById("lightboxNextBtn").addEventListener("click", () => {
+        if (lightboxImages.length < 2) return;
+        lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+        updateLightbox();
+      });
+
+      // Drag-and-drop convenience on upload zones
+      function wireDropzone(zoneId, inputId) {
+        const zone = document.getElementById(zoneId);
+        const input = document.getElementById(inputId);
+        ["dragenter", "dragover"].forEach(evt => zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.add("dragover");
+        }));
+        ["dragleave", "drop"].forEach(evt => zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.remove("dragover");
+        }));
+        zone.addEventListener("drop", (e) => {
+          if (e.dataTransfer?.files?.length) {
+            input.files = e.dataTransfer.files;
+            input.dispatchEvent(new Event("change"));
+          }
+        });
+      }
+      wireDropzone("memberUploadZone", "memberPhotoFile");
+      wireDropzone("matchUploadZone", "matchImagesFile");
+
+      // Top Controls
+      document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+        state.isAdmin = !state.isAdmin;
+        saveState();
+        renderAdminMode();
+        renderMembers();
+        renderMatches();
+      });
+
+      document.getElementById("addMemberBtn").addEventListener("click", () => openMemberModal(null, "สมาชิก"));
+      document.getElementById("addMatchBtn").addEventListener("click", () => openMatchModal(null));
+      document.getElementById("searchInput").addEventListener("input", renderMembers);
+      document.getElementById("rankFilterSelect").addEventListener("change", renderMembers);
+
+      // Export / Import / Reset
+      document.getElementById("exportDataBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bangbath-2026-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("ส่งออกไฟล์สำรอง JSON เรียบร้อยแล้ว", "success");
+      });
+
+      document.getElementById("importDataInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result));
+            if (!Array.isArray(imported.members)) throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
+            state = loadState();
+            renderAdminMode();
+            renderMembers();
+            renderMatches();
+            showToast(`นำเข้าข้อมูลสำเร็จ (${state.members.length} สมาชิก, ${state.matches.length} แมตช์)`, "success");
+          } catch {
+            showToast("นำเข้าไฟล์ไม่สำเร็จ กรุณาใช้ไฟล์ JSON ที่ส่งออกจากเว็บนี้", "error");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("resetDemoBtn").addEventListener("click", () => {
+        if (!confirm("ต้องการรีเซ็ตกลับเป็นรายชื่อเดิม 6 คน (และล้างห้องสกอ) ใช่หรือไม่?")) return;
+        state = createInitialState();
+        saveState();
+        renderAdminMode();
+        renderMembers();
+        renderMatches();
+        showToast("รีเซ็ตเป็นข้อมูลเริ่มต้น 6 คนแล้ว", "success");
+      });
+
+      // ESC closes open modals
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
+        }
+      });
+
+      // Initial render
+      populateRankSelects();
+      renderAdminMode();
+      renderMembers();
+      renderMatches();
+    })();
+  </script>
+</body>
+</html>
