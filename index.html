@@ -608,28 +608,8 @@
         "สมาชิก": '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
       };
 
-      // Self-contained monochrome SVG default avatar (zero external dependency)
-      const DEFAULT_AVATAR = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-          <defs>
-            <radialGradient id="g" cx="50%" cy="30%" r="75%">
-              <stop offset="0%" stop-color="#3a3a42"/>
-              <stop offset="55%" stop-color="#17171b"/>
-              <stop offset="100%" stop-color="#09090b"/>
-            </radialGradient>
-          </defs>
-          <rect width="400" height="400" fill="url(#g)"/>
-          <g fill="rgba(255,255,255,0.06)">
-            <polygon points="200,40 40,400 95,400"/>
-            <polygon points="200,40 165,400 235,400"/>
-            <polygon points="200,40 305,400 360,400"/>
-          </g>
-          <rect x="24" y="24" width="352" height="352" rx="18" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-          <text x="200" y="176" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="-2">BANGBATH</text>
-          <text x="200" y="218" text-anchor="middle" fill="#d4d4d8" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="-1">ON TOP</text>
-          <text x="200" y="256" text-anchor="middle" fill="#a1a1aa" font-family="Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="4">MYGODGANG · 2026</text>
-        </svg>`
-      );
+      // Default cover/avatar image for all members (custom uploads/URLs override this)
+      const DEFAULT_AVATAR = "./assets/default-avatar.gif";
 
       // Existing 6 members from BANGBATH 2026
       function createInitialState() {
