@@ -259,18 +259,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transform-origin: center center;
       animation: bbSplashBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
     }
-    .bb-eq-bar {
-      transform-origin: bottom center;
-      transform: scaleY(0.28);
-      transition: opacity 0.2s ease;
+    @keyframes bbCdSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .is-playing .bb-eq-bar {
-      animation: bbEqBounce 0.72s ease-in-out infinite;
+    .bb-cd-disc {
+      animation: bbCdSpin 5.5s linear infinite;
+      animation-play-state: paused;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.75);
     }
-    .is-playing .bb-eq-bar:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.58s; }
-    .is-playing .bb-eq-bar:nth-child(3) { animation-delay: 0.30s; animation-duration: 0.68s; }
-    .is-playing .bb-eq-bar:nth-child(4) { animation-delay: 0.10s; animation-duration: 0.52s; }
-    .is-playing .bb-eq-bar:nth-child(5) { animation-delay: 0.24s; animation-duration: 0.64s; }
+    .bb-cd-disc.is-spinning {
+      animation-play-state: running;
+    }
+    .bb-cd-grooves {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 2px,
+          transparent 5px
+        ),
+        conic-gradient(
+          from 45deg,
+          rgba(255, 255, 255, 0.16) 0deg,
+          transparent 45deg,
+          transparent 175deg,
+          rgba(255, 255, 255, 0.14) 220deg,
+          transparent 265deg,
+          transparent 360deg
+        );
+    }
     #welcomeSplash.is-leaving {
       opacity: 0;
       pointer-events: none;
@@ -321,19 +340,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ONE TEAM · ONE LEGEND · MATCH ARCHIVE
       </p>
 
-      <!-- Live Audio Status / Equalizer Pill -->
-      <button id="splashAudioBtn" type="button" class="bb-enter-3 inline-flex items-center gap-gutter-sm rounded-full bg-surface-container/90 border border-white/20 px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface hover:border-white/50 hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer" aria-label="เปิดหรือปิดเสียงเพลงหน้าทางเข้า">
-        <span id="splashEqBars" class="inline-flex items-end gap-[3px] h-3.5" aria-hidden="true">
-          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
-          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
-          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
-          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
-          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
-        </span>
-        <span id="splashAudioIcon" class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
-        <span id="splashAudioLabel" class="truncate max-w-[200px] sm:max-w-[280px] uppercase tracking-wider">แตะเพื่อเปิดเสียงเพลง</span>
-      </button>
-
       <!-- Fierce High-Impact CTA -->
       <button id="enterSiteBtn" type="button" class="bb-enter-4 group relative mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary border border-primary px-gutter-xl py-3.5 font-label text-label-lg shadow-[0_0_32px_rgba(255,255,255,0.24)] hover:shadow-[0_0_44px_rgba(255,255,255,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-state-change ease-state-change cursor-pointer">
         <span class="font-bold tracking-wide" data-design-text-token="label-lg">เข้าสู่รายชื่อสมาชิก</span>
@@ -344,7 +350,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Bottom Hint -->
     <div class="relative z-10 pb-gutter-xs bb-enter-4">
       <p class="font-body text-body-sm text-on-surface-variant/80">
-        แตะที่หน้าจอเพื่อเริ่มเพลงทันที · กดปุ่มด้านบนเพื่อเข้าสู่เว็บ
+        แตะที่หน้าจอเพื่อเริ่มเพลง · กดปุ่มด้านบนเพื่อเข้าสู่รายชื่อสมาชิก
       </p>
     </div>
   </div>
@@ -627,6 +633,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
       </div>
+
+      <!-- CD Disc Art & Free-Spin Controls (Admin Only) -->
+      <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-14 h-14 rounded-full overflow-hidden border border-white/25 bg-surface-container-lowest shrink-0 bb-cd-disc is-spinning">
+            <img id="adminCdPreviewImg" src alt="รูปหน้าแผ่น CD" class="w-full h-full object-cover">
+            <div class="bb-cd-grooves absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#0B0B0D] border-2 border-white/70"></span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-on-surface">รูปหน้าแผ่นซีดี (เฉพาะแอดมิน)</span>
+            <span class="font-body text-body-sm text-on-surface-variant">อัปโหลดรูปศิลปินหรือรูปอะไรก็ได้มาใส่บนแผ่นซีดีมุมขวาล่าง</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">album</span>
+            <span>เลือกรูปแผ่น CD</span>
+            <input id="bgmDiscFileInput" type="file" accept="image/*" class="hidden">
+          </label>
+          <button id="clearBgmDiscBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:text-on-surface">
+            <span>ใช้รูปเดิม</span>
+          </button>
+          <label class="inline-flex items-center gap-gutter-xs rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface cursor-pointer select-none">
+            <input id="bgmCdFreeSpinToggle" type="checkbox" class="accent-primary cursor-pointer">
+            <span>หมุนอิสระตลอด</span>
+          </label>
+        </div>
+      </div>
     </section>
 
     <!-- Data Backup / Real-Time GitHub Sync Section (Admin Only) -->
@@ -689,25 +726,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
-  <!-- Floating Music Control Bar (Mute/Unmute + Volume Down/Slider/Up) -->
+  <!-- Floating Spinning CD Music Player (Bottom-Right) -->
   <audio id="bgAudio" loop preload="auto" playsinline></audio>
   <div id="ytBgmMount" class="fixed bottom-0 right-0 w-1 h-1 opacity-[0.01] pointer-events-none overflow-hidden" aria-hidden="true"></div>
-  <div id="bgmFloatingPlayer" hidden class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-high/95 backdrop-blur-md text-on-surface border border-outline-variant px-gutter-sm py-gutter-xs max-w-[calc(100vw-2rem)]">
-    <button id="bgmMuteToggleBtn" type="button" aria-label="เปิดหรือปิดเสียงเพลง" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-xs py-0.5 font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change">
-      <span class="material-symbols-outlined text-body-md" aria-hidden="true" id="bgmFloatingIcon">volume_up</span>
-      <span id="bgmFloatingLabel" class="max-w-[96px] sm:max-w-[130px] truncate" data-design-text-token="label-sm">PLAY BGM</span>
-    </button>
-    <span class="w-px h-4 bg-outline-variant shrink-0" aria-hidden="true"></span>
-    <div class="inline-flex items-center gap-1 shrink-0">
+  <div id="bgmFloatingPlayer" hidden class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-gutter-sm max-w-[calc(100vw-2rem)] pointer-events-none">
+    <!-- Compact Volume & Title Pill -->
+    <div class="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-surface-container-high/95 backdrop-blur-md text-on-surface border border-outline-variant px-gutter-sm py-1 shadow-lg">
+      <span id="bgmFloatingLabel" class="max-w-[78px] sm:max-w-[120px] truncate font-label text-label-sm px-1" data-design-text-token="label-sm">PLAY BGM</span>
+      <span class="w-px h-3.5 bg-outline-variant shrink-0" aria-hidden="true"></span>
       <button id="bgmVolDownBtn" type="button" title="เบาเสียง" aria-label="เบาเสียง" class="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
       </button>
-      <input id="bgmVolumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="ระดับเสียงเพลง" class="w-14 sm:w-20 accent-primary cursor-pointer">
+      <input id="bgmVolumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="ระดับเสียงเพลง" class="w-12 sm:w-16 accent-primary cursor-pointer">
       <button id="bgmVolUpBtn" type="button" title="เพิ่มเสียง" aria-label="เพิ่มเสียง" class="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
       </button>
-      <span id="bgmVolReadout" class="font-mono text-mono-sm text-on-surface-variant w-9 text-right hidden sm:inline">70%</span>
+      <span id="bgmVolReadout" class="font-mono text-mono-sm text-on-surface-variant w-8 text-right hidden sm:inline">70%</span>
     </div>
+
+    <!-- Spinning CD Disc Button -->
+    <button id="bgmMuteToggleBtn" type="button" aria-label="เปิดหรือปิดเสียงเพลง" title="กดที่แผ่นซีดีเพื่อเปิด/ปิดเสียงเพลง" class="pointer-events-auto relative group shrink-0 w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full focus:outline-none cursor-pointer transition-transform duration-state-change hover:scale-105 active:scale-95">
+      <div id="bgmCdDisc" class="bb-cd-disc w-full h-full rounded-full overflow-hidden relative bg-surface-container-lowest">
+        <img id="bgmCdArt" src alt="แผ่นซีดีเพลง" class="w-full h-full object-cover">
+        <div class="bb-cd-grooves absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+          <span class="w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full bg-[#0B0B0D] border-2 border-white/80 shadow-inner"></span>
+        </div>
+      </div>
+      <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 rounded-full bg-surface-container-lowest border border-white/30 flex items-center justify-center shadow">
+        <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true" id="bgmFloatingIcon">volume_up</span>
+      </span>
+    </button>
   </div>
 
   <!-- Member Add/Edit Modal -->
@@ -1039,7 +1088,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             createdAt: base + idx * 60000
           })),
           matches: [],
-          bgm: { url: "", title: "", startTime: 0, endTime: 0 },
+          bgm: { url: "", title: "", startTime: 0, endTime: 0, discImage: "", cdFreeSpin: false },
           isAdmin: isAdminUnlocked()
         };
       }
@@ -1077,7 +1126,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             url: String(parsed.bgm?.url || "").trim(),
             title: String(parsed.bgm?.title || "").trim(),
             startTime: Math.max(0, Number(parsed.bgm?.startTime) || 0),
-            endTime: Math.max(0, Number(parsed.bgm?.endTime) || 0)
+            endTime: Math.max(0, Number(parsed.bgm?.endTime) || 0),
+            discImage: String(parsed.bgm?.discImage || "").trim(),
+            cdFreeSpin: Boolean(parsed.bgm?.cdFreeSpin)
           },
           isAdmin: isAdminUnlocked()
         };
@@ -2210,6 +2261,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const bgmFloatingPlayer = document.getElementById("bgmFloatingPlayer");
       const bgmFloatingIcon = document.getElementById("bgmFloatingIcon");
       const bgmFloatingLabel = document.getElementById("bgmFloatingLabel");
+      const bgmCdDisc = document.getElementById("bgmCdDisc");
+      const bgmCdArt = document.getElementById("bgmCdArt");
+      const adminCdPreviewImg = document.getElementById("adminCdPreviewImg");
+      const bgmDiscFileInput = document.getElementById("bgmDiscFileInput");
+      const clearBgmDiscBtn = document.getElementById("clearBgmDiscBtn");
+      const bgmCdFreeSpinToggle = document.getElementById("bgmCdFreeSpinToggle");
       const bgmTitleInput = document.getElementById("bgmTitleInput");
       const bgmUrlInput = document.getElementById("bgmUrlInput");
       const bgmStatusBadge = document.getElementById("bgmStatusBadge");
@@ -2253,6 +2310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let isScrubbingBgm = false;
       let isPreviewingFree = false;
       let pendingUploadedAudioDataUrl = "";
+      let pendingDiscImageDataUrl = "";
       let activePreviewUrl = "";
 
       // YouTube IFrame Player state
@@ -2489,6 +2547,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const hasUrl = Boolean(String(state.bgm?.url || "").trim());
         const playing = isBgmPlaying();
         const title = state.bgm?.title || (isYtActive() ? "YOUTUBE BGM" : "BANGBATH BGM");
+        if (bgmCdDisc) {
+          const shouldSpin = (playing && bgmVolume > 0) || Boolean(state.bgm?.cdFreeSpin);
+          bgmCdDisc.classList.toggle("is-spinning", shouldSpin);
+        }
         if (bgmFloatingIcon && bgmFloatingLabel) {
           if (!hasUrl) {
             bgmFloatingIcon.textContent = "volume_off";
@@ -2507,33 +2569,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (bgmPreviewIcon && bgmPreviewLabel) {
           bgmPreviewIcon.textContent = playing ? "pause" : "play_arrow";
           bgmPreviewLabel.textContent = playing ? "หยุด" : "ลองฟัง";
-        }
-        const splashAudioBtn = document.getElementById("splashAudioBtn");
-        const splashEqBars = document.getElementById("splashEqBars");
-        const splashAudioIcon = document.getElementById("splashAudioIcon");
-        const splashAudioLabel = document.getElementById("splashAudioLabel");
-        if (splashAudioBtn && splashAudioIcon && splashAudioLabel) {
-          if (!hasUrl) {
-            splashAudioBtn.hidden = true;
-          } else {
-            splashAudioBtn.hidden = false;
-            if (playing && bgmVolume > 0) {
-              splashAudioBtn.classList.add("is-playing");
-              splashEqBars?.classList.add("is-playing");
-              splashAudioIcon.textContent = "graphic_eq";
-              splashAudioLabel.textContent = `NOW PLAYING · ${title}`;
-            } else if (!bgmUserMuted && bgmVolume > 0) {
-              splashAudioBtn.classList.remove("is-playing");
-              splashEqBars?.classList.remove("is-playing");
-              splashAudioIcon.textContent = "volume_up";
-              splashAudioLabel.textContent = `แตะเปิดเสียง · ${title}`;
-            } else {
-              splashAudioBtn.classList.remove("is-playing");
-              splashEqBars?.classList.remove("is-playing");
-              splashAudioIcon.textContent = "volume_off";
-              splashAudioLabel.textContent = `${title} (ปิดเสียง)`;
-            }
-          }
         }
       }
 
@@ -2562,7 +2597,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const title = String(state.bgm?.title || "").trim();
         const startTime = Math.max(0, Number(state.bgm?.startTime) || 0);
         const endTime = Math.max(0, Number(state.bgm?.endTime) || 0);
+        const discSrc = pendingDiscImageDataUrl || String(state.bgm?.discImage || "").trim() || DEFAULT_AVATAR;
         const ytId = extractYouTubeId(url);
+        if (bgmCdArt) bgmCdArt.src = discSrc;
+        if (adminCdPreviewImg) adminCdPreviewImg.src = discSrc;
+        if (bgmCdFreeSpinToggle) bgmCdFreeSpinToggle.checked = Boolean(state.bgm?.cdFreeSpin);
         if (bgmTitleInput && document.activeElement !== bgmTitleInput) bgmTitleInput.value = title;
         if (bgmUrlInput && document.activeElement !== bgmUrlInput) bgmUrlInput.value = url.startsWith("data:") ? "(ไฟล์เพลงที่อัปโหลดในเครื่อง)" : url;
         if (bgmStartInput && document.activeElement !== bgmStartInput) bgmStartInput.value = startTime > 0 ? formatSecToTime(startTime) : "";
@@ -2854,7 +2893,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
           activePreviewUrl = "";
           bgmUserMuted = false;
-          state.bgm = { url: finalUrl, title, startTime, endTime };
+          const discImage = pendingDiscImageDataUrl || String(state.bgm?.discImage || "").trim();
+          const cdFreeSpin = Boolean(bgmCdFreeSpinToggle ? bgmCdFreeSpinToggle.checked : state.bgm?.cdFreeSpin);
+          state.bgm = { url: finalUrl, title, startTime, endTime, discImage, cdFreeSpin };
+          pendingDiscImageDataUrl = "";
           saveState();
           syncBgmUi(true);
           startBgmPlayback(true);
@@ -2869,10 +2911,82 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           pendingUploadedAudioDataUrl = "";
           activePreviewUrl = "";
           bgmUserMuted = false;
-          state.bgm = { url: "", title: "", startTime: 0, endTime: 0 };
+          state.bgm = {
+            url: "",
+            title: "",
+            startTime: 0,
+            endTime: 0,
+            discImage: String(state.bgm?.discImage || "").trim(),
+            cdFreeSpin: Boolean(state.bgm?.cdFreeSpin)
+          };
           saveState();
           syncBgmUi(true);
           showToast("ลบเพลงเปิดเว็บแล้ว", "success");
+        });
+      }
+
+      if (bgmDiscFileInput) {
+        bgmDiscFileInput.addEventListener("change", async (e) => {
+          if (!state.isAdmin) { e.target.value = ""; return; }
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const dataUrl = await compressImageFile(file, 320, 0.82);
+            pendingDiscImageDataUrl = dataUrl;
+            state.bgm = {
+              url: String(state.bgm?.url || "").trim(),
+              title: String(state.bgm?.title || "").trim(),
+              startTime: Math.max(0, Number(state.bgm?.startTime) || 0),
+              endTime: Math.max(0, Number(state.bgm?.endTime) || 0),
+              discImage: dataUrl,
+              cdFreeSpin: Boolean(state.bgm?.cdFreeSpin)
+            };
+            saveState();
+            syncBgmUi(false);
+            showToast("เปลี่ยนรูปหน้าแผ่นซีดีแล้ว", "success");
+          } catch (err) {
+            showToast(err?.message || "อัปโหลดรูปแผ่นซีดีไม่สำเร็จ", "error");
+          }
+          e.target.value = "";
+        });
+      }
+
+      if (clearBgmDiscBtn) {
+        clearBgmDiscBtn.addEventListener("click", () => {
+          if (!state.isAdmin) return;
+          pendingDiscImageDataUrl = "";
+          state.bgm = {
+            url: String(state.bgm?.url || "").trim(),
+            title: String(state.bgm?.title || "").trim(),
+            startTime: Math.max(0, Number(state.bgm?.startTime) || 0),
+            endTime: Math.max(0, Number(state.bgm?.endTime) || 0),
+            discImage: "",
+            cdFreeSpin: Boolean(state.bgm?.cdFreeSpin)
+          };
+          saveState();
+          syncBgmUi(false);
+          showToast("กลับไปใช้รูปเริ่มต้นบนแผ่นซีดีแล้ว", "success");
+        });
+      }
+
+      if (bgmCdFreeSpinToggle) {
+        bgmCdFreeSpinToggle.addEventListener("change", () => {
+          if (!state.isAdmin) {
+            bgmCdFreeSpinToggle.checked = Boolean(state.bgm?.cdFreeSpin);
+            return;
+          }
+          const freeSpin = Boolean(bgmCdFreeSpinToggle.checked);
+          state.bgm = {
+            url: String(state.bgm?.url || "").trim(),
+            title: String(state.bgm?.title || "").trim(),
+            startTime: Math.max(0, Number(state.bgm?.startTime) || 0),
+            endTime: Math.max(0, Number(state.bgm?.endTime) || 0),
+            discImage: String(state.bgm?.discImage || "").trim(),
+            cdFreeSpin: freeSpin
+          };
+          saveState();
+          updateBgmButtonState();
+          showToast(freeSpin ? "เปิดโหมดแผ่นซีดีหมุนอิสระตลอดแล้ว" : "ปิดโหมดหมุนอิสระ (หมุนตามเพลง)", "success");
         });
       }
 
@@ -3111,7 +3225,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Welcome Splash Intro
       const welcomeSplash = document.getElementById("welcomeSplash");
       const enterSiteBtn = document.getElementById("enterSiteBtn");
-      const splashAudioBtn = document.getElementById("splashAudioBtn");
       let splashDismissed = false;
       let stopLightning = null;
       const dismissSplash = () => {
@@ -3129,23 +3242,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }, 320);
       };
       if (enterSiteBtn) enterSiteBtn.addEventListener("click", dismissSplash);
-      if (splashAudioBtn) {
-        splashAudioBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (!state.bgm?.url) return;
-          if (isBgmPlaying() && bgmVolume > 0) {
-            bgmUserMuted = true;
-            pauseBgm();
-          } else {
-            bgmUserMuted = false;
-            if (bgmVolume === 0) applyBgmVolume(lastNonZeroBgmVol || 70);
-            startBgmPlayback(false);
-          }
-        });
-      }
       if (welcomeSplash) {
         welcomeSplash.addEventListener("click", (e) => {
-          if (e.target?.closest?.("#enterSiteBtn, #splashAudioBtn")) return;
+          if (e.target?.closest?.("#enterSiteBtn")) return;
           if (!bgmUserMuted && state.bgm?.url && !isBgmPlaying()) {
             startBgmPlayback(false);
           }
@@ -3395,7 +3494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       document.addEventListener("pointerdown", (e) => {
         if (bgmUserMuted || isPreviewingFree || !state.bgm?.url || isBgmPlaying()) return;
-        if (e.target?.closest?.("#bgmFloatingPlayer, #bgmPreviewToggleBtn, #clearBgmBtn, #splashAudioBtn")) return;
+        if (e.target?.closest?.("#bgmFloatingPlayer, #bgmPreviewToggleBtn, #clearBgmBtn")) return;
         startBgmPlayback(false);
       }, { passive: true });
 
