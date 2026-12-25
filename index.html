@@ -958,7 +958,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const DB_STORE = "app_state";
       const ADMIN_SALT = "e11804d8a79c9373695c8aa314d5b853";
       const ADMIN_HASH = "6c5751fcf88002fafe69a3079378cbf6674d22969eea93b1608264f4919a45fc";
-      const DEFAULT_AVATAR = window.location.hostname.endsWith("github.io") ? "assets/default-avatar.gif" : "https://lh3.googleusercontent.com/aida/ALJJyrAFaIg_5e3DGaldkkQ7JJAGyCAlcZs5nfJlG3QwCmxfov1NfoSxpKZx24AfXI4-5Yn4S45AeBigsRVbT7Er418am7DwBy22LSdR6W8RDqpof3j96dTeavEEDHAAsINp-FrfdHL3v8eQp8yjfdTkwkwzBu5IpTTpJbQglDlFOMnirZSjf0WRCxbdixuSuteCrSxCS5eSzahTeSMwPBCzAgGS3sXqvZG344MUQEFCbrQxsDs98e52rPiA";
+      const IS_DEPLOYED_HOST = /\.(github\.io|web\.app|firebaseapp\.com)$/i.test(window.location.hostname || "");
+      const DEFAULT_AVATAR = IS_DEPLOYED_HOST ? "assets/default-avatar.gif" : "https://lh3.googleusercontent.com/aida/ALJJyrAFaIg_5e3DGaldkkQ7JJAGyCAlcZs5nfJlG3QwCmxfov1NfoSxpKZx24AfXI4-5Yn4S45AeBigsRVbT7Er418am7DwBy22LSdR6W8RDqpof3j96dTeavEEDHAAsINp-FrfdHL3v8eQp8yjfdTkwkwzBu5IpTTpJbQglDlFOMnirZSjf0WRCxbdixuSuteCrSxCS5eSzahTeSMwPBCzAgGS3sXqvZG344MUQEFCbrQxsDs98e52rPiA";
       const FALLBACK_AVATAR = DEFAULT_AVATAR;
 
       const RANKS = [
@@ -2093,7 +2094,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById("rankFilterSelect").addEventListener("change", renderMembers);
 
       // Share & Copy Link
-      const getShareUrl = () => (window.location.protocol === "file:" ? "https://kpunngi-arch.github.io/bangbath-2026/" : window.location.href);
+      const getShareUrl = () => (window.location.protocol === "file:" ? "https://bangbathgang.web.app/" : window.location.href);
       const copyTextToClipboard = async (text) => {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(text);
