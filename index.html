@@ -585,7 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Floating Music Control Bar (Mute/Unmute + Volume Down/Slider/Up) -->
   <audio id="bgAudio" loop preload="auto" playsinline></audio>
-  <div id="ytBgmMount" class="fixed -left-[9999px] -top-[9999px] w-px h-px opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <div id="ytBgmMount" class="fixed bottom-0 right-0 w-1 h-1 opacity-[0.01] pointer-events-none overflow-hidden" aria-hidden="true"></div>
   <div id="bgmFloatingPlayer" hidden class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-high/95 backdrop-blur-md text-on-surface border border-outline-variant px-gutter-sm py-gutter-xs max-w-[calc(100vw-2rem)]">
     <button id="bgmMuteToggleBtn" type="button" aria-label="เปิดหรือปิดเสียงเพลง" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-xs py-0.5 font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change">
       <span class="material-symbols-outlined text-body-md" aria-hidden="true" id="bgmFloatingIcon">volume_up</span>
@@ -2310,9 +2310,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 updateBgmButtonState();
                 updateScrubberUi();
               },
-              onError: () => {
+              onError: (e) => {
                 ytPlaying = false;
                 updateBgmButtonState();
+                if (state.isAdmin && (e?.data === 101 || e?.data === 150)) {
+                  showToast("คลิป YouTube นี้ปิดการฝังเสียง กรุณาเปลี่ยนลิงก์คลิปอื่นหรือใช้ไฟล์ .mp3 ครับ", "error");
+                }
               }
             }
           });
@@ -2373,12 +2376,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updateBgmButtonState() {
+        const hasUrl = Boolean(String(state.bgm?.url || "").trim());
         const playing = isBgmPlaying();
         const title = state.bgm?.title || (isYtActive() ? "YOUTUBE BGM" : "BANGBATH BGM");
         if (bgmFloatingIcon && bgmFloatingLabel) {
-          if (playing && bgmVolume > 0) {
+          if (!hasUrl) {
+            bgmFloatingIcon.textContent = "volume_off";
+            bgmFloatingLabel.textContent = "ยังไม่มีเพลง";
+          } else if (playing && bgmVolume > 0) {
             bgmFloatingIcon.textContent = bgmVolume < 45 ? "volume_down" : "volume_up";
             bgmFloatingLabel.textContent = title;
+          } else if (!bgmUserMuted && bgmVolume > 0) {
+            bgmFloatingIcon.textContent = "volume_up";
+            bgmFloatingLabel.textContent = "แตะเปิดเสียง";
           } else {
             bgmFloatingIcon.textContent = "volume_off";
             bgmFloatingLabel.textContent = title + " (ปิด)";
@@ -2428,11 +2438,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ? "inline-flex items-center rounded-full bg-success-container text-on-success-container border border-success/40 px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0"
             : "inline-flex items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0";
         }
+        if (bgmFloatingPlayer) bgmFloatingPlayer.hidden = false;
         if (!url) {
           activePreviewUrl = "";
           pauseBgm();
           if (bgAudio) { bgAudio.removeAttribute("src"); bgAudio.removeAttribute("data-bgm-src"); bgAudio.load(); }
-          if (bgmFloatingPlayer) bgmFloatingPlayer.hidden = true;
+          applyBgmVolume(bgmVolume);
           updateScrubberUi();
           return;
         }
@@ -2755,8 +2766,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               if (remoteData && Array.isArray(remoteData.members)) {
                 const localTs = Number(localBest?.updatedAt || 0);
                 const remoteTs = Number(remoteData.updatedAt || 0);
-                if (!localBest || !localTs || (remoteTs && remoteTs > localTs)) {
-                  state = hydrateFromParsed(remoteData);
+                const missingLocalBgm = !state.bgm?.url && Boolean(remoteData.bgm?.url);
+                if (!localBest || !localTs || (remoteTs && remoteTs > localTs) || missingLocalBgm) {
+                  if (!localBest || !localTs || (remoteTs && remoteTs > localTs)) {
+                    state = hydrateFromParsed(remoteData);
+                  } else if (missingLocalBgm) {
+                    state.bgm = {
+                      url: String(remoteData.bgm?.url || "").trim(),
+                      title: String(remoteData.bgm?.title || "").trim(),
+                      startTime: Math.max(0, Number(remoteData.bgm?.startTime) || 0),
+                      endTime: Math.max(0, Number(remoteData.bgm?.endTime) || 0)
+                    };
+                  }
                   const synced = { members: state.members, matches: state.matches, bgm: state.bgm, updatedAt: remoteTs || Date.now() };
                   safeStorageSet(window.localStorage, STORAGE_KEY_V2, JSON.stringify(synced));
                   saveToIndexedDb(synced);
