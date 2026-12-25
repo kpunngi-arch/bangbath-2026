@@ -297,9 +297,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <option value="ALL">แสดงทุกยศ</option>
           </select>
 
-          <button id="addMemberBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="admin-only hidden inline-flex items-center justify-center gap-gutter-xs rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <button id="joinBangbathBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">ตั้งชื่อเข้าแก๊ง</span>
+          </button>
+
+          <button id="addMemberBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="admin-only hidden inline-flex items-center justify-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
-            <span data-design-text-token="label-lg">เพิ่มสมาชิก</span>
+            <span data-design-text-token="label-lg">เพิ่มสมาชิก (แอดมิน)</span>
           </button>
         </div>
       </div>
@@ -432,6 +437,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <label class="flex flex-col gap-gutter-xs">
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">ชื่อสมาชิก *</span>
         <input id="memberNameField" type="text" maxlength="100" required placeholder="กรอกชื่อสมาชิก..." class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+        <label class="inline-flex items-center gap-gutter-xs cursor-pointer pt-gutter-xs">
+          <input id="memberAppendBangbath" type="checkbox" checked class="rounded bg-surface-container-low border-outline-variant text-primary focus:ring-0">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ต่อท้ายชื่อด้วย <strong class="text-on-surface">BangBath</strong> อัตโนมัติ</span>
+        </label>
       </label>
 
       <div class="flex flex-col gap-gutter-xs">
@@ -471,6 +480,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
         <button type="submit" class="rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg hover:opacity-90">
           <span data-design-text-token="label-lg">บันทึกข้อมูล</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Public New Member Join Modal (Front Name + BangBath Suffix) -->
+  <dialog id="joinModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="joinModalTitle" class="rounded-lg bg-surface-container border border-outline-variant text-on-surface p-gutter-lg w-full max-w-md backdrop:bg-background/85">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+      <div>
+        <p class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">JOIN BANGBATH 2026</p>
+        <h3 id="joinModalTitle" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">ตั้งชื่อสมาชิกใหม่</h3>
+      </div>
+      <button type="button" data-close-dialog="joinModal" aria-label="ปิดหน้าต่าง" class="inline-flex items-center justify-center rounded bg-surface-container-high text-on-surface border border-outline-variant p-gutter-xs hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+
+    <form id="joinForm" class="flex flex-col gap-gutter-md pt-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="joinFrontNameField" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">ตั้งชื่อข้างหน้าของคุณ *</label>
+        <div class="flex items-stretch rounded overflow-hidden border border-outline-variant bg-surface-container-low focus-within:border-primary">
+          <input id="joinFrontNameField" type="text" maxlength="60" required placeholder="เช่น Zang, Boss, Ice..." class="flex-1 min-w-0 bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:ring-0">
+          <span class="inline-flex items-center px-gutter-md bg-surface-container-high border-l border-outline-variant font-mono text-mono-sm text-on-surface select-none shrink-0" data-design-text-token="mono-sm">
+            BangBath
+          </span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          ชื่อที่จะแสดงในเว็บ: <strong id="joinNamePreview" class="text-on-surface">... BangBath</strong>
+        </p>
+      </div>
+
+      <div class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ยศเริ่มต้น</span>
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+          <span>สมาชิก</span>
+        </span>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+        <button type="button" data-close-dialog="joinModal" class="rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg hover:bg-surface-container">
+          <span data-design-text-token="label-lg">ยกเลิก</span>
+        </button>
+        <button type="submit" class="rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">เข้าแก๊งเลย</span>
         </button>
       </footer>
     </form>
@@ -603,7 +657,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Toast Container -->
   <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-gutter-sm pointer-events-none w-80 max-w-full px-gutter-md" aria-live="polite"></div>
 
-  <script data-stitch-original-script="6ed007650e47e41d===../../images/default-avatar.gif">
+  <script data-stitch-original-script="3b0e6c928629ad95===../../images/default-avatar.gif">
     (function () {
       const STORAGE_KEY_V2 = "bangbath_2026_state_v2";
       const STORAGE_KEY_V1 = "bangbath_2026_state_v1";
@@ -613,7 +667,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const DB_STORE = "app_state";
       const ADMIN_SALT = "e11804d8a79c9373695c8aa314d5b853";
       const ADMIN_HASH = "6c5751fcf88002fafe69a3079378cbf6674d22969eea93b1608264f4919a45fc";
-      const DEFAULT_AVATAR = window.location.hostname.endsWith("github.io") ? "assets/default-avatar.gif" : "https://lh3.googleusercontent.com/aida/ALJJyrAZ4Zustrn4JB9EJC2v2tBz44fv32z9k-qR7LvzCJbnvCDj6Mc_oswHFURuVcmpUggvN4IXcG1LnhBtCFEYOYFOsFbzDb2seTKImMzecrrrH6vXZDx0hgu6uFw_BVvOoSkVewAIMVB9SX6f9wZSYoRbXaN8QTXDV7aEpYXVoK55m_HaBxEPh0B_UnkRAvZtZiLERur_2TunUkrPDm8lmEU-rLg0nOQdUG6knqS_5gdzCTDW65aDGmX5";
+      const DEFAULT_AVATAR = window.location.hostname.endsWith("github.io") ? "assets/default-avatar.gif" : "https://lh3.googleusercontent.com/aida/ALJJyrA3KelZjZ3mByDt-1MzbXn7M96GOnqnIrsp-A97STgxKTQD87JQTjBXxaf8R-1orMxfkrzwJBPHqDMcSxGxP3ab6ekbr7kKKzK2cGn3CaG4KvoIpVBgtS1CmnjuSKyhq5JIZljA3nYLXCmu1Mx5qmM1Spaq4DcQRifefFAGCj5E22DrTWtPiGTXsHMH0kPUX9XuuCDKPcqei2W_Jlb1637SbM1hdjbxKY2ma8QDJef_SL54Zbw22NnK";
 
       const RANKS = [
         "หัวหน้าแก็ง",
@@ -1259,6 +1313,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      function formatBangbathName(raw) {
+        const cleaned = String(raw || "").trim().replace(/\s*bangbath\s*$/i, "").trim();
+        return cleaned ? `${cleaned} BangBath` : "";
+      }
+
       function openMemberModal(memberId = null, defaultRanks = ["สมาชิก"]) {
         if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่เพิ่มหรือแก้ไขสมาชิกได้", "error"); return; }
         const form = document.getElementById("memberForm");
@@ -1266,6 +1325,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const title = document.getElementById("memberModalTitle");
         const idField = document.getElementById("memberIdField");
         const nameField = document.getElementById("memberNameField");
+        const appendBangbath = document.getElementById("memberAppendBangbath");
         const urlField = document.getElementById("memberPhotoUrlField");
         const achField = document.getElementById("memberAchievementsField");
         const preview = document.getElementById("memberPhotoPreview");
@@ -1277,6 +1337,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           title.textContent = "แก้ไขสมาชิก";
           idField.value = m.id;
           nameField.value = m.name;
+          appendBangbath.checked = false;
           achField.value = m.achievements || "";
           renderMemberModalRanks(m.ranks);
           if (m.photo && m.photo.startsWith("data:")) {
@@ -1290,10 +1351,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } else {
           title.textContent = "เพิ่มสมาชิกใหม่";
           idField.value = "";
+          appendBangbath.checked = true;
           renderMemberModalRanks(normalizeRanksArray(defaultRanks));
           preview.src = DEFAULT_AVATAR;
         }
         openDialog("memberModal");
+      }
+
+      // Public Join Modal Logic (Front Name + BangBath Suffix)
+      const joinBtn = document.getElementById("joinBangbathBtn");
+      const joinForm = document.getElementById("joinForm");
+      const joinFrontInput = document.getElementById("joinFrontNameField");
+      const joinPreview = document.getElementById("joinNamePreview");
+
+      if (joinBtn && joinForm && joinFrontInput && joinPreview) {
+        joinBtn.addEventListener("click", () => {
+          joinForm.reset();
+          joinPreview.textContent = "... BangBath";
+          openDialog("joinModal");
+          setTimeout(() => joinFrontInput.focus(), 50);
+        });
+
+        joinFrontInput.addEventListener("input", () => {
+          const formatted = formatBangbathName(joinFrontInput.value);
+          joinPreview.textContent = formatted || "... BangBath";
+        });
+
+        joinForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fullName = formatBangbathName(joinFrontInput.value);
+          if (!fullName) {
+            showToast("กรุณาตั้งชื่อข้างหน้าของคุณก่อน", "error");
+            joinFrontInput.focus();
+            return;
+          }
+          const exists = state.members.some(m => m.name.trim().toLowerCase() === fullName.toLowerCase());
+          if (exists) {
+            showToast(`มีชื่อ "${fullName}" อยู่ในรายชื่อแล้ว ลองใช้ชื่อข้างหน้าอื่นนะครับ`, "error");
+            joinFrontInput.focus();
+            return;
+          }
+          state.members.push({
+            id: "mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            name: fullName,
+            ranks: ["สมาชิก"],
+            photo: "",
+            achievements: "",
+            createdAt: Date.now()
+          });
+          saveState();
+          renderMembers();
+          closeDialog("joinModal");
+          showToast(`ยินดีต้อนรับ "${fullName}" เข้าสู่ BANGBATH!`, "success");
+        });
       }
 
       function compressImageFile(file, maxSize = 900, quality = 0.78) {
@@ -1367,7 +1477,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         e.preventDefault();
         if (!state.isAdmin) return;
         const id = document.getElementById("memberIdField").value;
-        const name = document.getElementById("memberNameField").value.trim();
+        const rawName = document.getElementById("memberNameField").value.trim();
+        const shouldAppend = document.getElementById("memberAppendBangbath").checked;
+        const name = shouldAppend ? formatBangbathName(rawName) : rawName;
         const checkedRanks = Array.from(document.querySelectorAll('#memberRanksCheckboxes input[name="memberRanks"]:checked')).map(x => x.value);
         const ranks = normalizeRanksArray(checkedRanks);
         const urlPhoto = document.getElementById("memberPhotoUrlField").value.trim();
