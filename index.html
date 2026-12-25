@@ -41,14 +41,14 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle monochrome ray backdrop inspired by BANGBATH ON TOP */
+    /* Hero backdrop using the official BANGBATH GIF with dark readability overlay */
     .hero-bg {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(60% 75% at 62% 20%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(8, 8, 10, 0.94) 80%),
-        repeating-conic-gradient(from 200deg at 62% 14%, rgba(255, 255, 255, 0.035) 0deg 8deg, transparent 8deg 22deg),
-        linear-gradient(180deg, #161619 0%, #0b0b0d 62%, #08080a 100%);
+        linear-gradient(100deg, rgba(8, 8, 10, 0.86) 0%, rgba(8, 8, 10, 0.56) 52%, rgba(8, 8, 10, 0.72) 100%),
+        linear-gradient(180deg, rgba(8, 8, 10, 0.35) 0%, rgba(8, 8, 10, 0.25) 55%, rgba(8, 8, 10, 0.96) 100%),
+        url("./assets/default-avatar.gif") center / cover no-repeat;
       border-bottom: 1px solid var(--bb-border);
     }
     .hero-watermark {
@@ -63,7 +63,7 @@
       font-weight: 900;
       letter-spacing: -0.05em;
       line-height: 0.82;
-      color: rgba(255, 255, 255, 0.035);
+      color: rgba(255, 255, 255, 0.045);
       font-size: clamp(68px, 16vw, 190px);
       overflow: hidden;
       padding-bottom: 12px;
@@ -71,12 +71,16 @@
 
     .poster-card {
       position: relative;
-      background:
-        radial-gradient(70% 80% at 50% 18%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(0, 0, 0, 0.92) 100%),
-        repeating-conic-gradient(from 0deg at 50% 15%, rgba(255, 255, 255, 0.05) 0deg 7deg, transparent 7deg 18deg),
-        #0c0c0f;
+      overflow: hidden;
+      background: #0c0c0f;
       border: 1px solid var(--bb-border-strong);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .glass-nav {
@@ -350,16 +354,10 @@
       </div>
 
       <div class="md:col-span-5">
-        <div class="poster-card rounded-2xl p-6 sm:p-8 aspect-[4/3] flex flex-col items-center justify-center text-center">
-          <div class="text-xs tracking-[0.24em] text-zinc-300/80 uppercase mb-3">THE OFFICIAL 2026 ROSTER</div>
-          <div class="display-title text-3xl sm:text-4xl text-white leading-none space-y-1">
-            <div>BANGBATH</div>
-            <div class="text-zinc-300">ONTOP</div>
-            <div>MYGODGANG</div>
-            <div class="text-zinc-300">GODHELPUS</div>
-          </div>
-          <div class="mt-4 text-xs font-bold tracking-[0.2em] text-zinc-200 border border-white/25 rounded-full px-3 py-1">YEAR 2026.</div>
+        <div class="poster-card rounded-2xl aspect-[505/334]">
+          <img src="./assets/default-avatar.gif" alt="BANGBATH ONTOP MYGODGANG GODHELPUS YEAR 2026" />
         </div>
+        <p class="mt-2.5 text-center text-xs font-semibold tracking-[0.22em] text-zinc-400 uppercase">THE OFFICIAL 2026 ROSTER</p>
       </div>
     </div>
   </section>
