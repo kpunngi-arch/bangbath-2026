@@ -420,8 +420,8 @@
       <div id="matchesContainer" class="space-y-4"></div>
     </section>
 
-    <!-- Data Backup / Portability Section -->
-    <section class="bb-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <!-- Data Backup / Portability Section (Admin Only) -->
+    <section class="bb-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 admin-only hidden">
       <div class="space-y-1">
         <p class="text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">DATA BACKUP &amp; TRANSFER</p>
         <h3 class="text-base font-bold text-white">สำรองข้อมูล / ย้ายข้ามเครื่อง</h3>
@@ -569,6 +569,33 @@
   </div>
 
 
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-panel p-5 sm:p-6 space-y-4 max-w-md">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">OWNER ACCESS ONLY</p>
+          <h3 id="adminLoginTitle" class="text-xl font-black text-white mt-0.5">เข้าสู่โหมดแอดมิน</h3>
+        </div>
+        <button type="button" class="btn-ghost px-2.5 py-1.5" data-close-modal="adminLoginModal">✕</button>
+      </div>
+      <form id="adminLoginForm" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="adminPassField" class="block text-xs font-semibold text-zinc-300">รหัสผ่านเจ้าของเว็บ</label>
+          <input id="adminPassField" type="password" class="bb-input" autocomplete="off" required placeholder="กรอกรหัสผ่านแอดมิน..." />
+          <p id="adminLoginError" class="text-xs text-red-300 hidden"></p>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          บุคคลทั่วไปสามารถเข้ามาดูรายชื่อสมาชิก ยศ และห้องสกอได้ตามปกติ แต่ไม่สามารถเพิ่ม/เปลี่ยนยศ หรือลบรายชื่อได้
+        </p>
+        <div class="flex items-center justify-end gap-2 pt-1 border-t border-white/10">
+          <button type="button" class="btn-ghost" data-close-modal="adminLoginModal">ยกเลิก</button>
+          <button type="submit" id="adminLoginSubmitBtn" class="btn-primary">ปลดล็อกแอดมิน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Lightbox Modal -->
   <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่">
     <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
@@ -588,6 +615,11 @@
   <script>
     (function () {
       const STORAGE_KEY = "bangbath_2026_state_v1";
+      const ADMIN_SESSION_KEY = "bangbath_2026_admin_unlocked";
+      const ADMIN_SALT = "e11804d8a79c9373695c8aa314d5b853";
+      const ADMIN_HASH = "6c5751fcf88002fafe69a3079378cbf6674d22969eea93b1608264f4919a45fc";
+      let failedAdminAttempts = 0;
+      let adminLockoutUntil = 0;
 
       // Exact rank hierarchy requested by user
       const RANKS = [
@@ -630,8 +662,24 @@
             createdAt: base + idx * 60000
           })),
           matches: [],
-          isAdmin: true
+          isAdmin: false
         };
+      }
+
+      function isAdminSessionUnlocked() {
+        try {
+          return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      async function verifyAdminPasscode(input) {
+        if (!window.crypto || !window.crypto.subtle) return false;
+        const data = new TextEncoder().encode(ADMIN_SALT + ":" + String(input || ""));
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        return hex === ADMIN_HASH;
       }
 
       function normalizeRank(r) {
@@ -669,7 +717,7 @@
               images: Array.isArray(mt.images) ? mt.images.filter(Boolean) : (mt.image_url ? [mt.image_url] : []),
               createdAt: Number(mt.createdAt) || (Date.now() - idx)
             })) : [],
-            isAdmin: typeof parsed.isAdmin === "boolean" ? parsed.isAdmin : true
+            isAdmin: isAdminSessionUnlocked()
           };
         } catch {
           return createInitialState();
@@ -684,7 +732,11 @@
 
       function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const payload = {
+            members: state.members,
+            matches: state.matches
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
           return true;
         } catch (err) {
           showToast("พื้นที่จัดเก็บในเบราว์เซอร์เต็ม — แนะนำให้ลบรูปเก่าบางส่วนหรือกดส่งออก JSON สำรองไว้", "error");
@@ -771,13 +823,13 @@
         const btn = document.getElementById("toggleAdminBtn");
         const badge = document.getElementById("viewModeBadge");
         if (state.isAdmin) {
-          btn.textContent = "โหมดแอดมิน: เปิด";
+          btn.textContent = "ล็อกแอดมิน";
           btn.className = "ml-1 px-3 py-1.5 rounded-lg text-xs font-bold border border-white bg-white text-black transition whitespace-nowrap cursor-pointer";
           badge.innerHTML = "ADMIN EDIT MODE";
           badge.style.background = "rgba(255,255,255,0.14)";
           badge.style.color = "#fff";
         } else {
-          btn.textContent = "โหมดดูอย่างเดียว";
+          btn.textContent = "ADMIN";
           btn.className = "ml-1 px-3 py-1.5 rounded-lg text-xs font-bold border border-white/20 bg-white/5 text-zinc-200 hover:bg-white/10 transition whitespace-nowrap cursor-pointer";
           badge.innerHTML = "VIEW ONLY";
           badge.style.background = "rgba(255,255,255,0.05)";
@@ -894,6 +946,7 @@
         // Attach handlers
         container.querySelectorAll("[data-quick-change-rank]").forEach(sel => {
           sel.addEventListener("change", () => {
+            if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่เปลี่ยนยศได้", "error"); renderMembers(); return; }
             const id = sel.getAttribute("data-quick-change-rank");
             const newRank = normalizeRank(sel.value);
             const target = state.members.find(m => m.id === id);
@@ -911,6 +964,7 @@
 
         container.querySelectorAll("[data-delete-member]").forEach(btn => {
           btn.addEventListener("click", () => {
+            if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่ลบรายชื่อได้", "error"); return; }
             const id = btn.getAttribute("data-delete-member");
             const target = state.members.find(m => m.id === id);
             if (!target) return;
@@ -1002,6 +1056,7 @@
         });
         container.querySelectorAll("[data-delete-match]").forEach(btn => {
           btn.addEventListener("click", () => {
+            if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่ลบผลสกอได้", "error"); return; }
             const id = btn.getAttribute("data-delete-match");
             if (!confirm("ต้องการลบผลสกอนี้ใช่หรือไม่?")) return;
             state.matches = state.matches.filter(m => m.id !== id);
@@ -1036,6 +1091,7 @@
 
       // Member Modal Logic
       function openMemberModal(memberId = null, defaultRank = "สมาชิก") {
+        if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่เพิ่มหรือแก้ไขสมาชิกได้", "error"); return; }
         const form = document.getElementById("memberForm");
         form.reset();
         const title = document.getElementById("memberModalTitle");
@@ -1107,6 +1163,7 @@
 
       document.getElementById("memberForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่บันทึกได้", "error"); return; }
         const id = document.getElementById("memberIdField").value;
         const name = document.getElementById("memberNameField").value.trim();
         const rank = normalizeRank(document.getElementById("memberRankField").value);
@@ -1170,6 +1227,7 @@
       }
 
       function openMatchModal(matchId = null) {
+        if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่แก้ไขห้องสกอได้", "error"); return; }
         const form = document.getElementById("matchForm");
         form.reset();
         const title = document.getElementById("matchModalTitle");
@@ -1238,6 +1296,7 @@
 
       document.getElementById("matchForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่บันทึกได้", "error"); return; }
         const id = document.getElementById("matchIdField").value;
         const opponent = document.getElementById("matchOpponentField").value.trim();
         const scoreFor = Math.max(0, Math.min(999, parseInt(document.getElementById("matchScoreForField").value, 10) || 0));
@@ -1336,13 +1395,65 @@
       wireDropzone("memberUploadZone", "memberPhotoFile");
       wireDropzone("matchUploadZone", "matchImagesFile");
 
-      // Top Controls
+      // Top Controls (Admin mode requires owner passcode)
       document.getElementById("toggleAdminBtn").addEventListener("click", () => {
-        state.isAdmin = !state.isAdmin;
-        saveState();
-        renderAdminMode();
-        renderMembers();
-        renderMatches();
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch {}
+          renderAdminMode();
+          renderMembers();
+          renderMatches();
+          showToast("ล็อกโหมดแอดมินเรียบร้อยแล้ว (โหมดดูอย่างเดียว)", "info");
+          return;
+        }
+        const errEl = document.getElementById("adminLoginError");
+        errEl.classList.add("hidden");
+        errEl.textContent = "";
+        document.getElementById("adminPassField").value = "";
+        openModal("adminLoginModal");
+        setTimeout(() => document.getElementById("adminPassField").focus(), 60);
+      });
+
+      document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("adminLoginError");
+        const submitBtn = document.getElementById("adminLoginSubmitBtn");
+        const now = Date.now();
+        if (now < adminLockoutUntil) {
+          const secs = Math.ceil((adminLockoutUntil - now) / 1000);
+          errEl.textContent = `กรอกผิดหลายครั้ง กรุณารอ ${secs} วินาที`;
+          errEl.classList.remove("hidden");
+          return;
+        }
+        const pass = document.getElementById("adminPassField").value;
+        submitBtn.disabled = true;
+        try {
+          const ok = await verifyAdminPasscode(pass);
+          if (!ok) {
+            failedAdminAttempts++;
+            if (failedAdminAttempts >= 5) {
+              adminLockoutUntil = Date.now() + 30000;
+              failedAdminAttempts = 0;
+              errEl.textContent = "รหัสผ่านไม่ถูกต้อง กรุณารอ 30 วินาทีแล้วลองใหม่";
+            } else {
+              errEl.textContent = "รหัสผ่านไม่ถูกต้อง เฉพาะเจ้าของเว็บเท่านั้นที่เข้าโหมดแอดมินได้";
+            }
+            errEl.classList.remove("hidden");
+            document.getElementById("adminPassField").value = "";
+            document.getElementById("adminPassField").focus();
+            return;
+          }
+          failedAdminAttempts = 0;
+          state.isAdmin = true;
+          try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch {}
+          closeModal("adminLoginModal");
+          renderAdminMode();
+          renderMembers();
+          renderMatches();
+          showToast("ปลดล็อกโหมดแอดมินสำเร็จ", "success");
+        } finally {
+          submitBtn.disabled = false;
+        }
       });
 
       document.getElementById("addMemberBtn").addEventListener("click", () => openMemberModal(null, "สมาชิก"));
@@ -1352,7 +1463,7 @@
 
       // Export / Import / Reset
       document.getElementById("exportDataBtn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ members: state.members, matches: state.matches }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -1363,6 +1474,7 @@
       });
 
       document.getElementById("importDataInput").addEventListener("change", (e) => {
+        if (!state.isAdmin) { e.target.value = ""; return; }
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
@@ -1385,6 +1497,7 @@
       });
 
       document.getElementById("resetDemoBtn").addEventListener("click", () => {
+        if (!state.isAdmin) return;
         if (!confirm("ต้องการรีเซ็ตกลับเป็นรายชื่อเดิม 6 คน (และล้างห้องสกอ) ใช่หรือไม่?")) return;
         state = createInitialState();
         saveState();
