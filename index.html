@@ -479,6 +479,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="matchesContainer" class="flex flex-col gap-gutter-md"></div>
     </section>
 
+    <!-- Background Music Control (Admin Only) -->
+    <section id="adminBgmSection" class="admin-only hidden rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-mono text-mono-sm text-on-surface-variant tracking-widest uppercase" data-design-text-token="mono-sm">BACKGROUND MUSIC · ADMIN ONLY</p>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">เพลงเปิดเว็บ (เฉพาะแอดมิน)</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            วางลิงก์เพลงจาก <strong class="text-on-surface">YouTube</strong> หรือใส่ชื่อไฟล์ใน GitHub (เช่น <strong class="text-on-surface">bgm.mp3</strong>) / อัปโหลดไฟล์จากเครื่อง เพลงจะเล่นทันทีเมื่อมีคนกดเข้าเว็บ
+          </p>
+        </div>
+        <span id="bgmStatusBadge" class="inline-flex items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0">NO MUSIC</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <label for="bgmTitleInput" class="font-label text-label-sm text-on-surface-variant">ชื่อเพลง (แสดงที่ปุ่มมุมจอ)</label>
+          <input id="bgmTitleInput" type="text" placeholder="เช่น BANGBATH ANTHEM" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none">
+        </div>
+        <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+          <label for="bgmUrlInput" class="font-label text-label-sm text-on-surface-variant">ลิงก์ YouTube / ลิงก์เพลง / ชื่อไฟล์</label>
+          <input id="bgmUrlInput" type="text" placeholder="https://youtu.be/... หรือ bgm.mp3" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none">
+        </div>
+        <div class="md:col-span-3 flex flex-wrap items-center gap-gutter-xs">
+          <label class="inline-flex items-center justify-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-label text-label-sm hover:bg-surface-container cursor-pointer flex-1">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">audio_file</span>
+            <span>เลือกไฟล์</span>
+            <input id="bgmFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" class="hidden">
+          </label>
+          <button id="saveBgmBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-sm hover:opacity-90 flex-1">
+            <span>บันทึกเพลง</span>
+          </button>
+          <button id="clearBgmBtn" type="button" title="ลบเพลง" class="inline-flex items-center justify-center rounded bg-error-container text-on-error-container border border-error/40 px-gutter-sm py-gutter-sm font-label text-label-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segment Picker & Scrubber (Admin Only) -->
+      <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider">เลือกท่อนเพลง (ลากแถบเวลาแล้วกดตั้งจุดเริ่ม / จุดจบ)</span>
+          <span id="bgmTimeReadout" class="font-mono text-mono-sm text-on-surface">0:00 / 0:00</span>
+        </div>
+        <input id="bgmScrubber" type="range" min="0" max="100" step="0.5" value="0" class="w-full accent-primary cursor-pointer">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-end">
+          <div class="sm:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="bgmStartInput" class="font-label text-label-sm text-on-surface-variant">เริ่มท่อนที่ (เช่น 0:45)</label>
+            <input id="bgmStartInput" type="text" placeholder="0:00" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:outline-none">
+          </div>
+          <div class="sm:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="bgmEndInput" class="font-label text-label-sm text-on-surface-variant">จบท่อนที่ (ว่าง = จบเพลง)</label>
+            <input id="bgmEndInput" type="text" placeholder="จบเพลง" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:outline-none">
+          </div>
+          <div class="sm:col-span-6 flex flex-wrap items-center gap-gutter-xs">
+            <button id="bgmPreviewToggleBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" id="bgmPreviewIcon">play_arrow</span>
+              <span id="bgmPreviewLabel">ลองฟัง</span>
+            </button>
+            <button id="bgmSetStartBtn" type="button" class="inline-flex items-center justify-center rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container">
+              <span>ตั้งเป็นจุดเริ่ม</span>
+            </button>
+            <button id="bgmSetEndBtn" type="button" class="inline-flex items-center justify-center rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container">
+              <span>ตั้งเป็นจุดจบ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Data Backup / Portability Section (Admin Only) -->
     <section class="admin-only hidden rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
       <div class="flex flex-col gap-gutter-xs">
@@ -514,6 +582,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div data-design-text-token="mono-sm">BUILT FOR THE CREW.</div>
     </div>
   </footer>
+
+  <!-- Floating Music Control Bar (Mute/Unmute + Volume Down/Slider/Up) -->
+  <audio id="bgAudio" loop preload="auto" playsinline></audio>
+  <div id="ytBgmMount" class="fixed -left-[9999px] -top-[9999px] w-px h-px opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <div id="bgmFloatingPlayer" hidden class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-high/95 backdrop-blur-md text-on-surface border border-outline-variant px-gutter-sm py-gutter-xs max-w-[calc(100vw-2rem)]">
+    <button id="bgmMuteToggleBtn" type="button" aria-label="เปิดหรือปิดเสียงเพลง" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-xs py-0.5 font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true" id="bgmFloatingIcon">volume_up</span>
+      <span id="bgmFloatingLabel" class="max-w-[96px] sm:max-w-[130px] truncate" data-design-text-token="label-sm">PLAY BGM</span>
+    </button>
+    <span class="w-px h-4 bg-outline-variant shrink-0" aria-hidden="true"></span>
+    <div class="inline-flex items-center gap-1 shrink-0">
+      <button id="bgmVolDownBtn" type="button" title="เบาเสียง" aria-label="เบาเสียง" class="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+      </button>
+      <input id="bgmVolumeSlider" type="range" min="0" max="100" step="5" value="70" aria-label="ระดับเสียงเพลง" class="w-14 sm:w-20 accent-primary cursor-pointer">
+      <button id="bgmVolUpBtn" type="button" title="เพิ่มเสียง" aria-label="เพิ่มเสียง" class="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+      </button>
+      <span id="bgmVolReadout" class="font-mono text-mono-sm text-on-surface-variant w-9 text-right hidden sm:inline">70%</span>
+    </div>
+  </div>
 
   <!-- Member Add/Edit Modal -->
   <dialog id="memberModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="memberModalTitle" class="rounded-lg bg-surface-container border border-outline-variant text-on-surface p-gutter-lg w-full max-w-lg backdrop:bg-background/85">
@@ -843,6 +932,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             createdAt: base + idx * 60000
           })),
           matches: [],
+          bgm: { url: "", title: "", startTime: 0, endTime: 0 },
           isAdmin: isAdminUnlocked()
         };
       }
@@ -876,6 +966,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             images: Array.isArray(mt.images) ? mt.images.filter(Boolean) : (mt.image_url ? [mt.image_url] : []),
             createdAt: Number(mt.createdAt) || (Date.now() - idx)
           })) : [],
+          bgm: {
+            url: String(parsed.bgm?.url || "").trim(),
+            title: String(parsed.bgm?.title || "").trim(),
+            startTime: Math.max(0, Number(parsed.bgm?.startTime) || 0),
+            endTime: Math.max(0, Number(parsed.bgm?.endTime) || 0)
+          },
           isAdmin: isAdminUnlocked()
         };
       }
@@ -942,7 +1038,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function saveState() {
-        const payload = { members: state.members, matches: state.matches, updatedAt: Date.now() };
+        const payload = { members: state.members, matches: state.matches, bgm: state.bgm || { url: "", title: "" }, updatedAt: Date.now() };
         const lsOk = safeStorageSet(window.localStorage, STORAGE_KEY_V2, JSON.stringify(payload));
         saveToIndexedDb(payload);
         updatePersistenceIndicator(lsOk);
@@ -1951,7 +2047,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Export / Import / Reset
       document.getElementById("exportDataBtn").addEventListener("click", () => {
-        const payload = { members: state.members, matches: state.matches, updatedAt: Date.now() };
+        const payload = { members: state.members, matches: state.matches, bgm: state.bgm || { url: "", title: "" }, updatedAt: Date.now() };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -1976,6 +2072,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             renderAdminMode();
             renderMembers();
             renderMatches();
+            syncBgmUi(true);
             showToast(`นำเข้าข้อมูลสำเร็จ (${state.members.length} สมาชิก)`, "success");
           } catch {
             showToast("นำเข้าไฟล์ไม่สำเร็จ กรุณาใช้ไฟล์ JSON ที่ส่งออกจากเว็บนี้", "error");
@@ -1994,8 +2091,642 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderAdminMode();
         renderMembers();
         renderMatches();
+        syncBgmUi(true);
         showToast("รีเซ็ตเป็นข้อมูลเริ่มต้น 6 คนแล้ว", "success");
       });
+
+      // Background Music (Supports YouTube links + Audio files/URLs, Admin-configured with segment selection)
+      const bgAudio = document.getElementById("bgAudio");
+      const bgmFloatingPlayer = document.getElementById("bgmFloatingPlayer");
+      const bgmFloatingIcon = document.getElementById("bgmFloatingIcon");
+      const bgmFloatingLabel = document.getElementById("bgmFloatingLabel");
+      const bgmTitleInput = document.getElementById("bgmTitleInput");
+      const bgmUrlInput = document.getElementById("bgmUrlInput");
+      const bgmStatusBadge = document.getElementById("bgmStatusBadge");
+      const bgmStartInput = document.getElementById("bgmStartInput");
+      const bgmEndInput = document.getElementById("bgmEndInput");
+      const bgmScrubber = document.getElementById("bgmScrubber");
+      const bgmTimeReadout = document.getElementById("bgmTimeReadout");
+      const bgmPreviewToggleBtn = document.getElementById("bgmPreviewToggleBtn");
+      const bgmPreviewIcon = document.getElementById("bgmPreviewIcon");
+      const bgmPreviewLabel = document.getElementById("bgmPreviewLabel");
+      const bgmSetStartBtn = document.getElementById("bgmSetStartBtn");
+      const bgmSetEndBtn = document.getElementById("bgmSetEndBtn");
+
+      function extractYouTubeId(url) {
+        const raw = String(url || "").trim();
+        if (!raw) return "";
+        const m = raw.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+        return m ? m[1] : "";
+      }
+
+      function formatSecToTime(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${m}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function parseTimeToSec(str) {
+        const raw = String(str || "").trim();
+        if (!raw) return 0;
+        if (raw.includes(":")) {
+          const parts = raw.split(":").map(Number);
+          if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+            return Math.max(0, parts[0] * 60 + parts[1]);
+          }
+        }
+        const n = Number(raw);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      }
+
+      let isScrubbingBgm = false;
+      let isPreviewingFree = false;
+      let pendingUploadedAudioDataUrl = "";
+      let activePreviewUrl = "";
+
+      // YouTube IFrame Player state
+      let ytPlayer = null;
+      let ytApiLoading = false;
+      let ytReady = false;
+      let ytPlaying = false;
+      let ytCurrentVideoId = "";
+      let ytPendingPlay = false;
+      let ytPendingFromStart = false;
+      let ytPollTimer = null;
+
+      function getActiveBgmUrl() {
+        return activePreviewUrl || String(state.bgm?.url || "").trim();
+      }
+
+      function isYtActive() {
+        return Boolean(extractYouTubeId(getActiveBgmUrl()));
+      }
+
+      function isBgmPlaying() {
+        if (isYtActive()) return ytPlaying;
+        return Boolean(bgAudio && !bgAudio.paused);
+      }
+
+      function getBgmDuration() {
+        if (isYtActive()) {
+          try {
+            const d = ytReady && ytPlayer && typeof ytPlayer.getDuration === "function" ? ytPlayer.getDuration() : 0;
+            return Number.isFinite(d) && d > 0 ? d : 0;
+          } catch { return 0; }
+        }
+        return bgAudio && Number.isFinite(bgAudio.duration) && bgAudio.duration > 0 ? bgAudio.duration : 0;
+      }
+
+      function getBgmCurrentTime() {
+        if (isYtActive()) {
+          try {
+            const c = ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+            return Number.isFinite(c) && c >= 0 ? c : 0;
+          } catch { return 0; }
+        }
+        return bgAudio && Number.isFinite(bgAudio.currentTime) ? bgAudio.currentTime : 0;
+      }
+
+      function seekBgmTo(sec) {
+        const target = Math.max(0, Number(sec) || 0);
+        if (isYtActive()) {
+          try {
+            if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+              ytPlayer.seekTo(target, true);
+            }
+          } catch {}
+          return;
+        }
+        try {
+          if (bgAudio && bgAudio.readyState >= 1) bgAudio.currentTime = target;
+        } catch {}
+      }
+
+      function pauseBgm() {
+        ytPendingPlay = false;
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          try { ytPlayer.pauseVideo(); } catch {}
+        }
+        ytPlaying = false;
+        if (bgAudio && !bgAudio.paused) bgAudio.pause();
+        updateBgmButtonState();
+      }
+
+      function stopYtPoll() {
+        if (ytPollTimer) {
+          clearInterval(ytPollTimer);
+          ytPollTimer = null;
+        }
+      }
+
+      function startYtPoll() {
+        stopYtPoll();
+        ytPollTimer = setInterval(() => {
+          if (!isYtActive() || !ytReady || !ytPlayer) return;
+          updateScrubberUi();
+          if (isPreviewingFree || !ytPlaying) return;
+          const start = Math.max(0, Number(state.bgm?.startTime) || 0);
+          const end = Math.max(0, Number(state.bgm?.endTime) || 0);
+          const cur = getBgmCurrentTime();
+          if (end > start && cur >= end) {
+            seekBgmTo(start);
+          }
+        }, 250);
+      }
+
+      function ensureYouTubePlayer(videoId) {
+        if (!videoId) return;
+        const mount = document.getElementById("ytBgmMount");
+        if (!mount) return;
+
+        const createOrLoad = () => {
+          if (ytPlayer && ytReady) {
+            if (ytCurrentVideoId !== videoId) {
+              ytCurrentVideoId = videoId;
+              try {
+                ytPlayer.cueVideoById({ videoId, startSeconds: Math.max(0, Number(state.bgm?.startTime) || 0) });
+              } catch {}
+            }
+            return;
+          }
+          if (ytPlayer || !window.YT || !window.YT.Player) return;
+          ytCurrentVideoId = videoId;
+          ytPlayer = new window.YT.Player("ytBgmMount", {
+            height: "1",
+            width: "1",
+            videoId,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0,
+              start: Math.max(0, Math.floor(Number(state.bgm?.startTime) || 0))
+            },
+            events: {
+              onReady: () => {
+                ytReady = true;
+                try {
+                  if (bgmVolume === 0) ytPlayer.mute();
+                  else { ytPlayer.unMute(); ytPlayer.setVolume(bgmVolume); }
+                } catch {}
+                updateScrubberUi();
+                if (ytPendingPlay) {
+                  const s = ytPendingFromStart ? Math.max(0, Number(state.bgm?.startTime) || 0) : getBgmCurrentTime();
+                  ytPendingPlay = false;
+                  ytPendingFromStart = false;
+                  try {
+                    if (bgmVolume === 0) ytPlayer.mute();
+                    else { ytPlayer.unMute(); ytPlayer.setVolume(bgmVolume); }
+                    if (s > 0) ytPlayer.seekTo(s, true);
+                    ytPlayer.playVideo();
+                  } catch {}
+                }
+              },
+              onStateChange: (e) => {
+                const st = e?.data;
+                if (st === 1) {
+                  ytPlaying = true;
+                  startYtPoll();
+                  try {
+                    const data = ytPlayer.getVideoData?.();
+                    if (data?.title && bgmTitleInput && !bgmTitleInput.value.trim()) {
+                      bgmTitleInput.value = data.title;
+                    }
+                  } catch {}
+                } else if (st === 2 || st === -1 || st === 5) {
+                  ytPlaying = false;
+                } else if (st === 0) {
+                  const start = Math.max(0, Number(state.bgm?.startTime) || 0);
+                  try {
+                    ytPlayer.seekTo(start, true);
+                    ytPlayer.playVideo();
+                  } catch {}
+                }
+                updateBgmButtonState();
+                updateScrubberUi();
+              },
+              onError: () => {
+                ytPlaying = false;
+                updateBgmButtonState();
+              }
+            }
+          });
+        };
+
+        if (window.YT && window.YT.Player) {
+          createOrLoad();
+          return;
+        }
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") try { prevReady(); } catch {}
+          createOrLoad();
+        };
+        if (!ytApiLoading) {
+          ytApiLoading = true;
+          const s = document.createElement("script");
+          s.src = "https://www.youtube.com/iframe_api";
+          s.async = true;
+          document.head.appendChild(s);
+        }
+      }
+
+      const bgmMuteToggleBtn = document.getElementById("bgmMuteToggleBtn");
+      const bgmVolDownBtn = document.getElementById("bgmVolDownBtn");
+      const bgmVolUpBtn = document.getElementById("bgmVolUpBtn");
+      const bgmVolumeSlider = document.getElementById("bgmVolumeSlider");
+      const bgmVolReadout = document.getElementById("bgmVolReadout");
+      const BGM_VOL_KEY = "bangbath_bgm_vol_v1";
+      let bgmVolume = (() => {
+        const saved = Number(safeStorageGet(window.localStorage, BGM_VOL_KEY));
+        return Number.isFinite(saved) && saved >= 0 && saved <= 100 ? saved : 70;
+      })();
+      let lastNonZeroBgmVol = bgmVolume > 0 ? bgmVolume : 70;
+
+      function applyBgmVolume(vol) {
+        const v = Math.max(0, Math.min(100, Math.round(Number(vol) || 0)));
+        bgmVolume = v;
+        if (v > 0) lastNonZeroBgmVol = v;
+        safeStorageSet(window.localStorage, BGM_VOL_KEY, String(v));
+        if (bgmVolumeSlider) bgmVolumeSlider.value = String(v);
+        if (bgmVolReadout) bgmVolReadout.textContent = `${v}%`;
+        if (bgAudio) {
+          bgAudio.volume = v / 100;
+          bgAudio.muted = v === 0;
+        }
+        if (ytReady && ytPlayer) {
+          try {
+            if (v === 0) {
+              ytPlayer.mute();
+            } else {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(v);
+            }
+          } catch {}
+        }
+        updateBgmButtonState();
+      }
+
+      function updateBgmButtonState() {
+        const playing = isBgmPlaying();
+        const title = state.bgm?.title || (isYtActive() ? "YOUTUBE BGM" : "BANGBATH BGM");
+        if (bgmFloatingIcon && bgmFloatingLabel) {
+          if (playing && bgmVolume > 0) {
+            bgmFloatingIcon.textContent = bgmVolume < 45 ? "volume_down" : "volume_up";
+            bgmFloatingLabel.textContent = title;
+          } else {
+            bgmFloatingIcon.textContent = "volume_off";
+            bgmFloatingLabel.textContent = title + " (ปิด)";
+          }
+        }
+        if (bgmPreviewIcon && bgmPreviewLabel) {
+          bgmPreviewIcon.textContent = playing ? "pause" : "play_arrow";
+          bgmPreviewLabel.textContent = playing ? "หยุด" : "ลองฟัง";
+        }
+      }
+
+      function updateScrubberUi() {
+        if (!bgmScrubber || !bgmTimeReadout) return;
+        const dur = getBgmDuration();
+        const cur = getBgmCurrentTime();
+        if (dur > 0) {
+          bgmScrubber.max = String(Math.floor(dur));
+          if (!isScrubbingBgm) bgmScrubber.value = String(Math.floor(cur));
+        }
+        bgmTimeReadout.textContent = `${formatSecToTime(cur)} / ${formatSecToTime(dur)}`;
+      }
+
+      function seekToStartIfNeeded(forceSeek = false) {
+        const start = Math.max(0, Number(state.bgm?.startTime) || 0);
+        const end = Math.max(0, Number(state.bgm?.endTime) || 0);
+        const cur = getBgmCurrentTime();
+        if (forceSeek || cur < start || (end > start && cur >= end)) {
+          seekBgmTo(start);
+        }
+      }
+
+      function syncBgmUi(reloadSource = false) {
+        const url = String(state.bgm?.url || "").trim();
+        const title = String(state.bgm?.title || "").trim();
+        const startTime = Math.max(0, Number(state.bgm?.startTime) || 0);
+        const endTime = Math.max(0, Number(state.bgm?.endTime) || 0);
+        const ytId = extractYouTubeId(url);
+        if (bgmTitleInput && document.activeElement !== bgmTitleInput) bgmTitleInput.value = title;
+        if (bgmUrlInput && document.activeElement !== bgmUrlInput) bgmUrlInput.value = url.startsWith("data:") ? "(ไฟล์เพลงที่อัปโหลดในเครื่อง)" : url;
+        if (bgmStartInput && document.activeElement !== bgmStartInput) bgmStartInput.value = startTime > 0 ? formatSecToTime(startTime) : "";
+        if (bgmEndInput && document.activeElement !== bgmEndInput) bgmEndInput.value = endTime > 0 ? formatSecToTime(endTime) : "";
+        if (bgmStatusBadge) {
+          const segText = startTime > 0 || endTime > 0 ? ` (${formatSecToTime(startTime)}–${endTime > 0 ? formatSecToTime(endTime) : "จบ"})` : "";
+          const badgePrefix = ytId ? "YOUTUBE · " : "";
+          bgmStatusBadge.textContent = url ? (badgePrefix + (title || "MUSIC READY") + segText) : "NO MUSIC";
+          bgmStatusBadge.className = url
+            ? "inline-flex items-center rounded-full bg-success-container text-on-success-container border border-success/40 px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0"
+            : "inline-flex items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0";
+        }
+        if (!url) {
+          activePreviewUrl = "";
+          pauseBgm();
+          if (bgAudio) { bgAudio.removeAttribute("src"); bgAudio.removeAttribute("data-bgm-src"); bgAudio.load(); }
+          if (bgmFloatingPlayer) bgmFloatingPlayer.hidden = true;
+          updateScrubberUi();
+          return;
+        }
+        activePreviewUrl = "";
+        if (ytId) {
+          if (bgAudio) { bgAudio.pause(); bgAudio.removeAttribute("src"); bgAudio.removeAttribute("data-bgm-src"); }
+          ensureYouTubePlayer(ytId);
+        } else if (bgAudio && (reloadSource || bgAudio.getAttribute("data-bgm-src") !== url)) {
+          pauseBgm();
+          bgAudio.src = url;
+          bgAudio.setAttribute("data-bgm-src", url);
+        }
+        if (bgmFloatingPlayer) bgmFloatingPlayer.hidden = false;
+        applyBgmVolume(bgmVolume);
+        updateScrubberUi();
+      }
+
+      function startBgmPlayback(fromStart = false) {
+        const url = getActiveBgmUrl();
+        if (!url) return;
+        isPreviewingFree = false;
+        const ytId = extractYouTubeId(url);
+        if (ytId) {
+          if (bgAudio && !bgAudio.paused) bgAudio.pause();
+          ensureYouTubePlayer(ytId);
+          if (ytReady && ytPlayer) {
+            try {
+              if (bgmVolume === 0) ytPlayer.mute();
+              else { ytPlayer.unMute(); ytPlayer.setVolume(bgmVolume); }
+              seekToStartIfNeeded(fromStart);
+              ytPlayer.playVideo();
+            } catch {}
+          } else {
+            ytPendingPlay = true;
+            ytPendingFromStart = fromStart;
+          }
+          updateBgmButtonState();
+          return;
+        }
+        if (!bgAudio) return;
+        if (bgAudio.getAttribute("data-bgm-src") !== url) {
+          bgAudio.src = url;
+          bgAudio.setAttribute("data-bgm-src", url);
+        }
+        bgAudio.volume = bgmVolume / 100;
+        bgAudio.muted = bgmVolume === 0;
+        seekToStartIfNeeded(fromStart);
+        const p = bgAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => { seekToStartIfNeeded(fromStart); updateBgmButtonState(); }).catch(updateBgmButtonState);
+        } else {
+          updateBgmButtonState();
+        }
+      }
+
+      if (bgAudio) {
+        bgAudio.addEventListener("loadedmetadata", () => {
+          updateScrubberUi();
+          if (!isPreviewingFree && !isYtActive()) seekToStartIfNeeded(false);
+        });
+        bgAudio.addEventListener("timeupdate", () => {
+          if (isYtActive()) return;
+          updateScrubberUi();
+          if (isPreviewingFree) return;
+          const start = Math.max(0, Number(state.bgm?.startTime) || 0);
+          const end = Math.max(0, Number(state.bgm?.endTime) || 0);
+          if (end > start && bgAudio.currentTime >= end) {
+            bgAudio.currentTime = start;
+            if (bgAudio.paused) bgAudio.play().catch(() => {});
+          }
+        });
+        bgAudio.addEventListener("ended", () => {
+          if (isYtActive()) return;
+          const start = Math.max(0, Number(state.bgm?.startTime) || 0);
+          bgAudio.currentTime = start;
+          bgAudio.play().catch(() => {});
+        });
+        bgAudio.addEventListener("play", updateBgmButtonState);
+        bgAudio.addEventListener("pause", updateBgmButtonState);
+      }
+
+      if (bgmUrlInput) {
+        bgmUrlInput.addEventListener("input", () => {
+          const val = String(bgmUrlInput.value || "").trim();
+          const ytId = extractYouTubeId(val);
+          if (ytId) {
+            activePreviewUrl = val;
+            ensureYouTubePlayer(ytId);
+          }
+        });
+      }
+
+      if (bgmScrubber) {
+        bgmScrubber.addEventListener("input", () => {
+          isScrubbingBgm = true;
+          isPreviewingFree = true;
+          const sec = Number(bgmScrubber.value) || 0;
+          if (bgmTimeReadout) {
+            bgmTimeReadout.textContent = `${formatSecToTime(sec)} / ${formatSecToTime(getBgmDuration())}`;
+          }
+        });
+        bgmScrubber.addEventListener("change", () => {
+          const sec = Number(bgmScrubber.value) || 0;
+          seekBgmTo(sec);
+          isScrubbingBgm = false;
+        });
+      }
+
+      if (bgmPreviewToggleBtn) {
+        bgmPreviewToggleBtn.addEventListener("click", () => {
+          const rawUrl = String(bgmUrlInput?.value || "").trim();
+          const candidateUrl = pendingUploadedAudioDataUrl || (!rawUrl.startsWith("(ไฟล์") ? rawUrl : "") || state.bgm?.url || "";
+          if (!candidateUrl) {
+            showToast("กรุณาวางลิงก์ YouTube หรือเลือกไฟล์เพลงก่อนครับ", "error");
+            return;
+          }
+          if (isBgmPlaying()) {
+            pauseBgm();
+            return;
+          }
+          isPreviewingFree = true;
+          const ytId = extractYouTubeId(candidateUrl);
+          if (ytId) {
+            activePreviewUrl = candidateUrl;
+            ensureYouTubePlayer(ytId);
+            if (ytReady && ytPlayer) {
+              try {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(70);
+                ytPlayer.playVideo();
+              } catch {}
+            } else {
+              ytPendingPlay = true;
+              ytPendingFromStart = false;
+            }
+            updateBgmButtonState();
+            return;
+          }
+          if (bgAudio) {
+            if (bgAudio.getAttribute("data-bgm-src") !== candidateUrl) {
+              bgAudio.src = candidateUrl;
+              bgAudio.setAttribute("data-bgm-src", candidateUrl);
+            }
+            bgAudio.volume = 0.7;
+            bgAudio.play().then(updateBgmButtonState).catch(() => {});
+          }
+        });
+      }
+
+      if (bgmSetStartBtn && bgmStartInput) {
+        bgmSetStartBtn.addEventListener("click", () => {
+          const cur = Math.floor(getBgmCurrentTime()) || (Number(bgmScrubber?.value) || 0);
+          bgmStartInput.value = formatSecToTime(cur);
+          showToast(`ตั้งจุดเริ่มท่อนที่ ${formatSecToTime(cur)} แล้ว (กด 'บันทึกเพลง' เพื่อยืนยัน)`, "success");
+        });
+      }
+
+      if (bgmSetEndBtn && bgmEndInput) {
+        bgmSetEndBtn.addEventListener("click", () => {
+          const cur = Math.floor(getBgmCurrentTime()) || (Number(bgmScrubber?.value) || 0);
+          bgmEndInput.value = formatSecToTime(cur);
+          showToast(`ตั้งจุดจบท่อนที่ ${formatSecToTime(cur)} แล้ว (กด 'บันทึกเพลง' เพื่อยืนยัน)`, "success");
+        });
+      }
+
+      let bgmUserMuted = false;
+
+      if (bgmMuteToggleBtn) {
+        bgmMuteToggleBtn.addEventListener("click", () => {
+          if (!state.bgm?.url) return;
+          if (isBgmPlaying() && bgmVolume > 0) {
+            bgmUserMuted = true;
+            pauseBgm();
+          } else {
+            bgmUserMuted = false;
+            if (bgmVolume === 0) applyBgmVolume(lastNonZeroBgmVol || 70);
+            startBgmPlayback(false);
+          }
+        });
+      }
+
+      if (bgmVolDownBtn) {
+        bgmVolDownBtn.addEventListener("click", () => {
+          applyBgmVolume(bgmVolume - 15);
+          if (bgmVolume === 0) {
+            bgmUserMuted = true;
+            pauseBgm();
+          }
+        });
+      }
+
+      if (bgmVolUpBtn) {
+        bgmVolUpBtn.addEventListener("click", () => {
+          const next = Math.min(100, bgmVolume + 15);
+          applyBgmVolume(next);
+          if (next > 0) {
+            bgmUserMuted = false;
+            if (!isBgmPlaying() && state.bgm?.url) startBgmPlayback(false);
+          }
+        });
+      }
+
+      if (bgmVolumeSlider) {
+        bgmVolumeSlider.addEventListener("input", () => {
+          const next = Number(bgmVolumeSlider.value) || 0;
+          applyBgmVolume(next);
+          if (next === 0) {
+            bgmUserMuted = true;
+            pauseBgm();
+          } else {
+            bgmUserMuted = false;
+            if (!isBgmPlaying() && state.bgm?.url) startBgmPlayback(false);
+          }
+        });
+      }
+
+      const bgmFileInput = document.getElementById("bgmFileInput");
+      if (bgmFileInput) {
+        bgmFileInput.addEventListener("change", (e) => {
+          if (!state.isAdmin) { e.target.value = ""; return; }
+          const file = e.target.files?.[0];
+          if (!file) return;
+          if (file.size > 4 * 1024 * 1024) {
+            showToast("ไฟล์ใหญ่เกิน 4MB แนะนำใช้ลิงก์ YouTube หรืออัปโหลดไฟล์ .mp3 ขึ้น GitHub แทนครับ", "error");
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            pendingUploadedAudioDataUrl = String(reader.result || "");
+            activePreviewUrl = pendingUploadedAudioDataUrl;
+            if (bgmTitleInput && !bgmTitleInput.value.trim()) {
+              bgmTitleInput.value = file.name.replace(/\.[^.]+$/, "");
+            }
+            if (bgmUrlInput) bgmUrlInput.value = "(ไฟล์ที่เลือก: " + file.name + ")";
+            pauseBgm();
+            if (bgAudio) {
+              isPreviewingFree = true;
+              bgAudio.src = pendingUploadedAudioDataUrl;
+              bgAudio.setAttribute("data-bgm-src", pendingUploadedAudioDataUrl);
+            }
+            showToast("โหลดไฟล์แล้ว ลองฟังและเลือกท่อนเพลง จากนั้นกด 'บันทึกเพลง'", "success");
+          };
+          reader.readAsDataURL(file);
+          e.target.value = "";
+        });
+      }
+
+      const saveBgmBtn = document.getElementById("saveBgmBtn");
+      if (saveBgmBtn) {
+        saveBgmBtn.addEventListener("click", () => {
+          if (!state.isAdmin) { showToast("เฉพาะแอดมินเท่านั้นที่ตั้งค่าเพลงได้", "error"); return; }
+          const rawUrl = String(bgmUrlInput?.value || "").trim();
+          const title = String(bgmTitleInput?.value || "").trim();
+          const startTime = parseTimeToSec(bgmStartInput?.value);
+          const endTime = parseTimeToSec(bgmEndInput?.value);
+          if (endTime > 0 && endTime <= startTime) {
+            showToast("เวลาจบท่อนต้องมากกว่าเวลาเริ่มท่อนครับ", "error");
+            return;
+          }
+          let finalUrl = "";
+          if (pendingUploadedAudioDataUrl && rawUrl.startsWith("(ไฟล์")) {
+            finalUrl = pendingUploadedAudioDataUrl;
+          } else if (rawUrl && !rawUrl.startsWith("(ไฟล์")) {
+            finalUrl = rawUrl;
+            pendingUploadedAudioDataUrl = "";
+          } else if (state.bgm?.url) {
+            finalUrl = state.bgm.url;
+          }
+          if (!finalUrl) {
+            showToast("กรุณาวางลิงก์ YouTube หรือเลือกไฟล์เพลงก่อนครับ", "error");
+            return;
+          }
+          activePreviewUrl = "";
+          bgmUserMuted = false;
+          state.bgm = { url: finalUrl, title, startTime, endTime };
+          saveState();
+          syncBgmUi(true);
+          startBgmPlayback(true);
+          showToast("บันทึกเพลงและท่อนที่เลือกเรียบร้อย (อย่าลืมส่งออก data.json ถ้าจะให้ทุกคนได้ยิน)", "success");
+        });
+      }
+
+      const clearBgmBtn = document.getElementById("clearBgmBtn");
+      if (clearBgmBtn) {
+        clearBgmBtn.addEventListener("click", () => {
+          if (!state.isAdmin) return;
+          pendingUploadedAudioDataUrl = "";
+          activePreviewUrl = "";
+          bgmUserMuted = false;
+          state.bgm = { url: "", title: "", startTime: 0, endTime: 0 };
+          saveState();
+          syncBgmUi(true);
+          showToast("ลบเพลงเปิดเว็บแล้ว", "success");
+        });
+      }
 
       // Hydrate from shared data.json (for all visitors) and IndexedDB
       (async () => {
@@ -2012,6 +2743,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             renderAdminMode();
             renderMembers();
             renderMatches();
+            syncBgmUi(true);
           }
         }
 
@@ -2025,12 +2757,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 const remoteTs = Number(remoteData.updatedAt || 0);
                 if (!localBest || !localTs || (remoteTs && remoteTs > localTs)) {
                   state = hydrateFromParsed(remoteData);
-                  const synced = { members: state.members, matches: state.matches, updatedAt: remoteTs || Date.now() };
+                  const synced = { members: state.members, matches: state.matches, bgm: state.bgm, updatedAt: remoteTs || Date.now() };
                   safeStorageSet(window.localStorage, STORAGE_KEY_V2, JSON.stringify(synced));
                   saveToIndexedDb(synced);
                   renderAdminMode();
                   renderMembers();
                   renderMatches();
+                  syncBgmUi(true);
+                  if (splashDismissed && !bgmUserMuted) startBgmPlayback();
                 }
               }
             }
@@ -2045,6 +2779,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const dismissSplash = () => {
         if (splashDismissed || !welcomeSplash) return;
         splashDismissed = true;
+        bgmUserMuted = false;
+        startBgmPlayback();
         welcomeSplash.classList.add("is-leaving");
         setTimeout(() => {
           welcomeSplash.hidden = true;
@@ -2057,11 +2793,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      // Pause when leaving/minimizing app or switching tabs, resume when returning
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          pauseBgm();
+        } else if (splashDismissed && !bgmUserMuted && state.bgm?.url) {
+          startBgmPlayback(false);
+        }
+      });
+      window.addEventListener("pagehide", () => {
+        pauseBgm();
+      });
+      window.addEventListener("pageshow", () => {
+        if (!document.hidden && splashDismissed && !bgmUserMuted && state.bgm?.url) {
+          startBgmPlayback(false);
+        }
+      });
+      document.addEventListener("pointerdown", (e) => {
+        if (!splashDismissed || bgmUserMuted || isPreviewingFree || !state.bgm?.url || isBgmPlaying()) return;
+        if (e.target?.closest?.("#bgmFloatingPlayer, #bgmPreviewToggleBtn, #clearBgmBtn")) return;
+        startBgmPlayback(false);
+      }, { passive: true });
+
       // Initial render
       populateRankSelects();
       renderAdminMode();
       renderMembers();
       renderMatches();
+      syncBgmUi(true);
     })();
   </script>
 
