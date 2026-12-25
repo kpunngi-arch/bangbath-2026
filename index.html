@@ -547,28 +547,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- Data Backup / Portability Section (Admin Only) -->
-    <section class="admin-only hidden rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-      <div class="flex flex-col gap-gutter-xs">
-        <p class="font-mono text-mono-sm text-on-surface-variant tracking-widest uppercase" data-design-text-token="mono-sm">DATA BACKUP &amp; PUBLIC SYNC</p>
-        <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">เผยแพร่ข้อมูลให้ทุกคนเห็น / สำรองข้อมูล</h3>
-        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
-          ข้อมูลจะถูกบันทึกในเครื่องนี้ก่อน หากต้องการให้คนนอกทุกคนเห็นรายชื่อ ยศ และห้องสกอเหมือนกันหมด ให้กดส่งออก <strong class="text-on-surface">data.json</strong> แล้วอัปโหลดขึ้น GitHub ครับ
-        </p>
+    <!-- Data Backup / Real-Time GitHub Sync Section (Admin Only) -->
+    <section class="admin-only hidden rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <p class="font-mono text-mono-sm text-on-surface-variant tracking-widest uppercase" data-design-text-token="mono-sm">REAL-TIME GITHUB SYNC &amp; BACKUP</p>
+            <span id="ghSyncBadge" class="inline-flex items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-sm py-0.5 font-mono text-mono-sm">NOT CONNECTED</span>
+          </div>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">ซิงค์เรียลไทม์ขึ้นเว็บอัตโนมัติ (ตั้งค่าครั้งเดียว)</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            วาง <strong class="text-on-surface">GitHub Token</strong> ครั้งเดียว หลังจากนั้นทุกครั้งที่แอดมินแก้รายชื่อ สกอ หรือเปลี่ยนเพลง เว็บจะอัปเดตให้ทุกคนเห็นและได้ยินทันทีโดยไม่ต้องกดส่งออกอีกเลย
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="exportDataBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-label text-label-sm hover:bg-surface-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-sm">ส่งออก data.json</span>
+          </button>
+          <label class="inline-flex items-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-label text-label-sm hover:bg-surface-container cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+            <span data-design-text-token="label-sm">นำเข้า JSON</span>
+            <input id="importDataInput" type="file" accept="application/json,.json" class="hidden">
+          </label>
+          <button id="resetDemoBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded bg-error-container text-on-error-container border border-error/40 px-gutter-md py-gutter-sm font-label text-label-sm hover:opacity-90">
+            <span data-design-text-token="label-sm">รีเซ็ตเป็น 6 คนเดิม</span>
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
-        <button id="exportDataBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-sm hover:opacity-90">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
-          <span data-design-text-token="label-sm">ส่งออก data.json</span>
-        </button>
-        <label class="inline-flex items-center gap-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-gutter-sm font-label text-label-sm hover:bg-surface-container cursor-pointer">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
-          <span data-design-text-token="label-sm">นำเข้า JSON</span>
-          <input id="importDataInput" type="file" accept="application/json,.json" class="hidden">
-        </label>
-        <button id="resetDemoBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded bg-error-container text-on-error-container border border-error/40 px-gutter-md py-gutter-sm font-label text-label-sm hover:opacity-90">
-          <span data-design-text-token="label-sm">รีเซ็ตเป็น 6 คนเดิม</span>
-        </button>
+
+      <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <label for="ghRepoInput" class="font-label text-label-sm text-on-surface-variant">GitHub Repository (เจ้าของ/ชื่อโปรเจกต์)</label>
+          <input id="ghRepoInput" type="text" placeholder="kpunngi-arch/bangbath-2026" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none">
+        </div>
+        <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+          <label for="ghTokenInput" class="font-label text-label-sm text-on-surface-variant">GitHub Token (เก็บเฉพาะในเครื่องแอดมินคนเดียว)</label>
+          <input id="ghTokenInput" type="password" placeholder="ghp_... หรือ github_pat_..." class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none">
+        </div>
+        <div class="md:col-span-3 flex items-center gap-gutter-xs">
+          <button id="saveGhSyncBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-sm hover:opacity-90 flex-1">
+            <span>เชื่อมต่อ &amp; ซิงค์</span>
+          </button>
+          <button id="disconnectGhSyncBtn" type="button" title="ยกเลิกการเชื่อมต่อ" class="inline-flex items-center justify-center rounded bg-surface-container-high text-on-surface-variant border border-outline-variant px-gutter-sm py-gutter-sm font-label text-label-sm hover:text-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">link_off</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1044,6 +1068,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updatePersistenceIndicator(lsOk);
         if (!lsOk) {
           showToast("พื้นที่เบราว์เซอร์จำกัด — กำลังสำรองผ่าน IndexedDB แนะนำส่งออก JSON เก็บไว้ด้วย", "error");
+        }
+        if (state.isAdmin && typeof scheduleGithubAutoSync === "function") {
+          scheduleGithubAutoSync(payload);
         }
         return lsOk;
       }
@@ -2739,7 +2766,211 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // Hydrate from shared data.json (for all visitors) and IndexedDB
+      // Real-Time GitHub Auto-Sync (Admin pushes data.json automatically; visitors pull live)
+      const GH_SYNC_KEY = "bangbath_gh_sync_v1";
+      const ghRepoInput = document.getElementById("ghRepoInput");
+      const ghTokenInput = document.getElementById("ghTokenInput");
+      const saveGhSyncBtn = document.getElementById("saveGhSyncBtn");
+      const disconnectGhSyncBtn = document.getElementById("disconnectGhSyncBtn");
+      const ghSyncBadge = document.getElementById("ghSyncBadge");
+
+      function detectDefaultRepo() {
+        try {
+          const host = window.location.hostname || "";
+          const pathParts = (window.location.pathname || "").split("/").filter(Boolean);
+          if (host.endsWith(".github.io")) {
+            const owner = host.replace(/\.github\.io$/i, "");
+            const repo = pathParts[0] || "";
+            if (owner && repo) return `${owner}/${repo}`;
+          }
+        } catch {}
+        return "kpunngi-arch/bangbath-2026";
+      }
+
+      function loadGhConfig() {
+        try {
+          const raw = safeStorageGet(window.localStorage, GH_SYNC_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            repo: String(parsed?.repo || detectDefaultRepo()).trim(),
+            token: String(parsed?.token || "").trim()
+          };
+        } catch {
+          return { repo: detectDefaultRepo(), token: "" };
+        }
+      }
+
+      let ghConfig = loadGhConfig();
+      let ghCachedSha = "";
+      let ghSyncTimer = null;
+      let ghSyncInFlight = false;
+
+      function setGhBadge(text, tone = "neutral") {
+        if (!ghSyncBadge) return;
+        ghSyncBadge.textContent = text;
+        if (tone === "success") {
+          ghSyncBadge.className = "inline-flex items-center rounded-full bg-success-container text-on-success-container border border-success/40 px-gutter-sm py-0.5 font-mono text-mono-sm";
+        } else if (tone === "error") {
+          ghSyncBadge.className = "inline-flex items-center rounded-full bg-error-container text-on-error-container border border-error/40 px-gutter-sm py-0.5 font-mono text-mono-sm";
+        } else if (tone === "warn") {
+          ghSyncBadge.className = "inline-flex items-center rounded-full bg-warning-container text-on-warning-container border border-warning/40 px-gutter-sm py-0.5 font-mono text-mono-sm";
+        } else {
+          ghSyncBadge.className = "inline-flex items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-sm py-0.5 font-mono text-mono-sm";
+        }
+      }
+
+      function syncGhUi() {
+        if (ghRepoInput && document.activeElement !== ghRepoInput) ghRepoInput.value = ghConfig.repo || detectDefaultRepo();
+        if (ghTokenInput && document.activeElement !== ghTokenInput) ghTokenInput.value = ghConfig.token || "";
+        if (ghConfig.token && ghConfig.repo) {
+          setGhBadge("CONNECTED ✓", "success");
+        } else {
+          setGhBadge("NOT CONNECTED", "neutral");
+        }
+      }
+
+      function utf8ToBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      async function pushPayloadToGithub(payload, silent = false) {
+        if (!state.isAdmin || !ghConfig.token || !ghConfig.repo) return false;
+        if (ghSyncInFlight) return false;
+        ghSyncInFlight = true;
+        setGhBadge("SYNCING...", "warn");
+        const apiUrl = `https://api.github.com/repos/${ghConfig.repo}/contents/data.json`;
+        const headers = {
+          "Authorization": `Bearer ${ghConfig.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+        try {
+          const getRes = await fetch(apiUrl, { headers, cache: "no-store" });
+          if (getRes.ok) {
+            const meta = await getRes.json();
+            if (meta?.sha) ghCachedSha = meta.sha;
+          } else if (getRes.status === 404) {
+            ghCachedSha = "";
+          } else if (getRes.status === 401 || getRes.status === 403) {
+            setGhBadge("TOKEN ERROR", "error");
+            if (!silent) showToast("GitHub Token ไม่ถูกต้องหรือไม่มีสิทธิ์เขียนไฟล์ (ต้องเปิดสิทธิ์ Contents: Read and write)", "error");
+            ghSyncInFlight = false;
+            return false;
+          }
+
+          const body = {
+            message: "Update data.json via BANGBATH Admin",
+            content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+            ...(ghCachedSha ? { sha: ghCachedSha } : {})
+          };
+          const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+          if (putRes.ok) {
+            const putData = await putRes.json();
+            if (putData?.content?.sha) ghCachedSha = putData.content.sha;
+            setGhBadge("SYNCED TO WEB ✓", "success");
+            if (!silent) showToast("อัปเดตขึ้นเว็บให้ทุกคนเห็นและได้ยินทันทีแล้ว ✓", "success");
+            ghSyncInFlight = false;
+            return true;
+          }
+          setGhBadge("SYNC FAILED", "error");
+          if (!silent) showToast("ซิงค์ขึ้น GitHub ไม่สำเร็จ กรุณาเช็คชื่อโปรเจกต์และ Token", "error");
+        } catch {
+          setGhBadge("OFFLINE / ERROR", "error");
+          if (!silent) showToast("เชื่อมต่อ GitHub ไม่ได้ชั่วคราว", "error");
+        }
+        ghSyncInFlight = false;
+        return false;
+      }
+
+      function scheduleGithubAutoSync(payload) {
+        if (!state.isAdmin || !ghConfig.token || !ghConfig.repo) return;
+        clearTimeout(ghSyncTimer);
+        setGhBadge("SYNCING...", "warn");
+        ghSyncTimer = setTimeout(() => {
+          pushPayloadToGithub(payload, false);
+        }, 700);
+      }
+
+      if (saveGhSyncBtn) {
+        saveGhSyncBtn.addEventListener("click", async () => {
+          if (!state.isAdmin) return;
+          const repo = String(ghRepoInput?.value || detectDefaultRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/\/+$/, "");
+          const token = String(ghTokenInput?.value || "").trim();
+          if (!repo || !repo.includes("/")) {
+            showToast("กรุณาใส่ชื่อโปรเจกต์รูปแบบ เจ้าของ/ชื่อโปรเจกต์ เช่น kpunngi-arch/bangbath-2026", "error");
+            return;
+          }
+          if (!token) {
+            showToast("กรุณาวาง GitHub Token ก่อนครับ", "error");
+            return;
+          }
+          ghConfig = { repo, token };
+          safeStorageSet(window.localStorage, GH_SYNC_KEY, JSON.stringify(ghConfig));
+          const payload = { members: state.members, matches: state.matches, bgm: state.bgm || { url: "", title: "" }, updatedAt: Date.now() };
+          await pushPayloadToGithub(payload, false);
+        });
+      }
+
+      if (disconnectGhSyncBtn) {
+        disconnectGhSyncBtn.addEventListener("click", () => {
+          if (!state.isAdmin) return;
+          ghConfig = { repo: detectDefaultRepo(), token: "" };
+          ghCachedSha = "";
+          safeStorageSet(window.localStorage, GH_SYNC_KEY, JSON.stringify(ghConfig));
+          syncGhUi();
+          showToast("ยกเลิกการเชื่อมต่อ GitHub Auto-Sync แล้ว", "info");
+        });
+      }
+
+      syncGhUi();
+
+      // Hydrate from shared data.json (for all visitors) and IndexedDB + live polling
+      let lastKnownRemoteTs = 0;
+      async function fetchLatestRemoteData(localBest) {
+        if (window.location.protocol === "file:") return;
+        const repo = ghConfig.repo || detectDefaultRepo();
+        const urls = [
+          `https://raw.githubusercontent.com/${repo}/main/data.json?t=${Date.now()}`,
+          `./data.json?t=${Date.now()}`
+        ];
+        for (const u of urls) {
+          try {
+            const res = await fetch(u, { cache: "no-store" });
+            if (!res.ok) continue;
+            const remoteData = await res.json();
+            if (remoteData && Array.isArray(remoteData.members)) {
+              const localTs = Math.max(Number(localBest?.updatedAt || 0), lastKnownRemoteTs);
+              const remoteTs = Number(remoteData.updatedAt || 0);
+              const missingLocalBgm = !state.bgm?.url && Boolean(remoteData.bgm?.url);
+              if (!localTs || (remoteTs && remoteTs > localTs) || missingLocalBgm) {
+                lastKnownRemoteTs = Math.max(lastKnownRemoteTs, remoteTs || Date.now());
+                const prevBgmUrl = state.bgm?.url || "";
+                if (!localTs || (remoteTs && remoteTs > localTs)) {
+                  state = hydrateFromParsed(remoteData);
+                } else if (missingLocalBgm) {
+                  state.bgm = {
+                    url: String(remoteData.bgm?.url || "").trim(),
+                    title: String(remoteData.bgm?.title || "").trim(),
+                    startTime: Math.max(0, Number(remoteData.bgm?.startTime) || 0),
+                    endTime: Math.max(0, Number(remoteData.bgm?.endTime) || 0)
+                  };
+                }
+                const synced = { members: state.members, matches: state.matches, bgm: state.bgm, updatedAt: remoteTs || Date.now() };
+                safeStorageSet(window.localStorage, STORAGE_KEY_V2, JSON.stringify(synced));
+                saveToIndexedDb(synced);
+                renderAdminMode();
+                renderMembers();
+                renderMatches();
+                const bgmChanged = prevBgmUrl !== (state.bgm?.url || "");
+                syncBgmUi(bgmChanged);
+                if (bgmChanged && splashDismissed && !bgmUserMuted) startBgmPlayback(true);
+              }
+              break;
+            }
+          } catch {}
+        }
+      }
+
       (async () => {
         const lsRaw = safeStorageGet(window.localStorage, STORAGE_KEY_V2);
         const lsParsed = lsRaw ? (() => { try { return JSON.parse(lsRaw); } catch { return null; } })() : null;
@@ -2757,40 +2988,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             syncBgmUi(true);
           }
         }
+        await fetchLatestRemoteData(localBest);
 
-        try {
-          if (window.location.protocol !== "file:") {
-            const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-            if (res.ok) {
-              const remoteData = await res.json();
-              if (remoteData && Array.isArray(remoteData.members)) {
-                const localTs = Number(localBest?.updatedAt || 0);
-                const remoteTs = Number(remoteData.updatedAt || 0);
-                const missingLocalBgm = !state.bgm?.url && Boolean(remoteData.bgm?.url);
-                if (!localBest || !localTs || (remoteTs && remoteTs > localTs) || missingLocalBgm) {
-                  if (!localBest || !localTs || (remoteTs && remoteTs > localTs)) {
-                    state = hydrateFromParsed(remoteData);
-                  } else if (missingLocalBgm) {
-                    state.bgm = {
-                      url: String(remoteData.bgm?.url || "").trim(),
-                      title: String(remoteData.bgm?.title || "").trim(),
-                      startTime: Math.max(0, Number(remoteData.bgm?.startTime) || 0),
-                      endTime: Math.max(0, Number(remoteData.bgm?.endTime) || 0)
-                    };
-                  }
-                  const synced = { members: state.members, matches: state.matches, bgm: state.bgm, updatedAt: remoteTs || Date.now() };
-                  safeStorageSet(window.localStorage, STORAGE_KEY_V2, JSON.stringify(synced));
-                  saveToIndexedDb(synced);
-                  renderAdminMode();
-                  renderMembers();
-                  renderMatches();
-                  syncBgmUi(true);
-                  if (splashDismissed && !bgmUserMuted) startBgmPlayback();
-                }
-              }
-            }
+        setInterval(() => {
+          if (!document.hidden && !state.isAdmin) {
+            fetchLatestRemoteData({ updatedAt: lastKnownRemoteTs });
           }
-        } catch {}
+        }, 20000);
       })();
 
       // Welcome Splash Intro
