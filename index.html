@@ -214,56 +214,138 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .bb-enter-4 { animation: bbRise 0.52s cubic-bezier(0.2, 0, 0, 1) 0.28s both; }
     .bb-enter-5 { animation: bbRise 0.58s cubic-bezier(0.2, 0, 0, 1) 0.22s both; }
     @media (prefers-reduced-motion: reduce) {
-      .page-backdrop, .bb-enter-1, .bb-enter-2, .bb-enter-3, .bb-enter-4, .bb-enter-5, #welcomeSplash, #welcomeSplash * {
+      .page-backdrop, .bb-enter-1, .bb-enter-2, .bb-enter-3, .bb-enter-4, .bb-enter-5, #welcomeSplash, #welcomeSplash *, #welcomeSplash *::before, #welcomeSplash *::after {
         animation: none !important;
         transition: none !important;
       }
     }
-    @keyframes bbSplashWord {
-      0% { opacity: 0; transform: translateY(18px) scale(0.96); letter-spacing: 0.14em; filter: blur(6px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: -0.02em; filter: blur(0); }
+    @keyframes bbSplashSlam {
+      0% { opacity: 0.25; transform: scale(1.12) translateY(8px); letter-spacing: 0.14em; }
+      65% { opacity: 1; transform: scale(0.985) translateY(-2px); letter-spacing: -0.025em; }
+      100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: -0.03em; }
+    }
+    @keyframes bbSplashSlowZoom {
+      0% { transform: scale(1.06); }
+      100% { transform: scale(1.14); }
+    }
+    @keyframes bbGlitchShift {
+      0%, 88%, 100% { transform: translate(0, 0); opacity: 0; }
+      90% { transform: translate(-3px, 1px); opacity: 0.55; }
+      92% { transform: translate(3px, -1px); opacity: 0.45; }
+      94% { transform: translate(-2px, 0); opacity: 0.35; }
+      96% { transform: translate(0, 0); opacity: 0; }
     }
     @keyframes bbSplashBar {
-      0% { transform: scaleX(0); }
-      100% { transform: scaleX(1); }
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes bbEqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .bb-storm-sky {
+      background:
+        radial-gradient(ellipse 65% 32% at 24% 18%, rgba(255, 255, 255, 0.11) 0%, rgba(90, 95, 110, 0.05) 48%, transparent 74%),
+        radial-gradient(ellipse 65% 32% at 76% 22%, rgba(255, 255, 255, 0.10) 0%, rgba(80, 85, 100, 0.04) 48%, transparent 75%),
+        radial-gradient(ellipse 85% 55% at 50% 12%, rgba(72, 76, 88, 0.34) 0%, rgba(18, 19, 24, 0.78) 48%, #070709 100%),
+        linear-gradient(180deg, #0D0E12 0%, #15171E 38%, #09090C 78%, #050507 100%);
     }
     .bb-splash-title {
-      animation: bbSplashWord 0.75s cubic-bezier(0.2, 0, 0, 1) 0.12s both;
-      text-shadow: 0 0 36px rgba(255, 255, 255, 0.28);
+      position: relative;
+      animation: bbSplashSlam 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+      text-shadow: 0 0 36px rgba(255, 255, 255, 0.32), 0 8px 24px rgba(0, 0, 0, 0.9);
     }
     .bb-splash-bar {
-      transform-origin: left center;
-      animation: bbSplashBar 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+      transform-origin: center center;
+      animation: bbSplashBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
     }
+    .bb-eq-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.28);
+      transition: opacity 0.2s ease;
+    }
+    .is-playing .bb-eq-bar {
+      animation: bbEqBounce 0.72s ease-in-out infinite;
+    }
+    .is-playing .bb-eq-bar:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.58s; }
+    .is-playing .bb-eq-bar:nth-child(3) { animation-delay: 0.30s; animation-duration: 0.68s; }
+    .is-playing .bb-eq-bar:nth-child(4) { animation-delay: 0.10s; animation-duration: 0.52s; }
+    .is-playing .bb-eq-bar:nth-child(5) { animation-delay: 0.24s; animation-duration: 0.64s; }
     #welcomeSplash.is-leaving {
       opacity: 0;
-      transform: scale(1.03);
       pointer-events: none;
     }
   </style>
 </head>
 <body class="bg-background text-on-surface font-body antialiased min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <!-- Welcome Splash Intro -->
-  <div id="welcomeSplash" class="fixed inset-0 z-50 bg-[#0B0B0D] flex flex-col items-center justify-center px-gutter-lg text-center overflow-hidden transition-all duration-500 ease-out" style="background-image: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.10) 0%, rgba(11, 11, 13, 0.96) 65%);" role="dialog" aria-label="Welcome To BangBath">
-    <div class="flex flex-col items-center gap-gutter-md max-w-xl">
-      <p class="bb-enter-1 font-mono text-mono-sm text-on-surface-variant tracking-[0.28em] uppercase" data-design-text-token="mono-sm">
-        EST. 2026 · MYGODGANG · GODHELPUS
-      </p>
+  <div id="welcomeSplash" class="bb-storm-sky fixed inset-0 z-50 flex flex-col items-center justify-between px-gutter-md sm:px-gutter-xl py-gutter-lg text-center overflow-hidden transition-opacity duration-300 ease-out select-none" role="dialog" aria-label="Welcome To BangBath">
+    <canvas id="splashLightningCanvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+    <!-- Tactical Corner Brackets -->
+    <div class="pointer-events-none absolute top-4 left-4 w-5 h-5 border-l-2 border-t-2 border-white/30" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute top-4 right-4 w-5 h-5 border-r-2 border-t-2 border-white/30" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-4 left-4 w-5 h-5 border-l-2 border-b-2 border-white/30" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-4 right-4 w-5 h-5 border-r-2 border-b-2 border-white/30" aria-hidden="true"></div>
+
+    <!-- Top HUD Telemetry Strip -->
+    <div class="relative z-10 w-full max-w-4xl flex items-center justify-between gap-gutter-sm pt-gutter-xs px-gutter-xs bb-enter-1">
+      <div class="inline-flex items-center gap-gutter-xs font-mono text-[10px] sm:text-mono-sm text-on-surface tracking-[0.12em] sm:tracking-[0.22em] uppercase whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse shrink-0" aria-hidden="true"></span>
+        <span>SYS // ONLINE · 2026</span>
+      </div>
+      <span class="font-mono text-[10px] sm:text-mono-sm text-on-surface-variant tracking-[0.12em] sm:tracking-[0.22em] uppercase whitespace-nowrap">
+        MYGODGANG · GODHELPUS
+      </span>
+    </div>
+
+    <!-- Center Impact Hero -->
+    <div class="relative z-10 flex flex-col items-center gap-gutter-md max-w-2xl my-auto py-gutter-lg">
+      <div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low/90 border border-white/15 px-gutter-md py-1 bb-enter-1">
+        <span class="font-mono text-mono-sm text-on-surface-variant tracking-[0.32em] uppercase" data-design-text-token="mono-sm">
+          EST. 2026 · OFFICIAL ROSTER
+        </span>
+      </div>
+
       <div class="flex flex-col items-center gap-gutter-xs">
-        <span class="bb-enter-2 font-mono text-label-sm sm:text-title-md tracking-[0.42em] text-on-surface-variant uppercase">
+        <span class="bb-enter-2 font-mono text-label-sm sm:text-title-md tracking-[0.52em] text-on-surface-variant uppercase pl-[0.52em]">
           WELCOME TO
         </span>
-        <h2 class="bb-splash-title font-display text-[44px] sm:text-[84px] leading-none text-primary uppercase select-none">
+        <h2 data-text="BANGBATH" class="bb-splash-title font-display text-[54px] sm:text-[96px] md:text-[112px] leading-[0.92] text-primary uppercase">
           BANGBATH
         </h2>
+        <div class="bb-splash-bar w-48 sm:w-72 h-[2px] mt-gutter-xs bg-gradient-to-r from-transparent via-white to-transparent" aria-hidden="true"></div>
       </div>
-      <p class="bb-enter-3 font-mono text-mono-sm text-on-surface-variant tracking-[0.22em] uppercase" data-design-text-token="mono-sm">
-        OFFICIAL ROSTER &amp; MATCH ARCHIVE
+
+      <p class="bb-enter-3 font-mono text-mono-sm text-on-surface-variant tracking-[0.24em] uppercase" data-design-text-token="mono-sm">
+        ONE TEAM · ONE LEGEND · MATCH ARCHIVE
       </p>
-      <button id="enterSiteBtn" type="button" class="bb-enter-4 mt-gutter-sm inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary border border-primary px-gutter-xl py-gutter-sm font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 cursor-pointer">
-        <span data-design-text-token="label-lg">เข้าสู่รายชื่อสมาชิก</span>
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+
+      <!-- Live Audio Status / Equalizer Pill -->
+      <button id="splashAudioBtn" type="button" class="bb-enter-3 inline-flex items-center gap-gutter-sm rounded-full bg-surface-container/90 border border-white/20 px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface hover:border-white/50 hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer" aria-label="เปิดหรือปิดเสียงเพลงหน้าทางเข้า">
+        <span id="splashEqBars" class="inline-flex items-end gap-[3px] h-3.5" aria-hidden="true">
+          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
+          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
+          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
+          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
+          <span class="bb-eq-bar w-[2.5px] h-full bg-primary rounded-full"></span>
+        </span>
+        <span id="splashAudioIcon" class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+        <span id="splashAudioLabel" class="truncate max-w-[200px] sm:max-w-[280px] uppercase tracking-wider">แตะเพื่อเปิดเสียงเพลง</span>
       </button>
+
+      <!-- Fierce High-Impact CTA -->
+      <button id="enterSiteBtn" type="button" class="bb-enter-4 group relative mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary border border-primary px-gutter-xl py-3.5 font-label text-label-lg shadow-[0_0_32px_rgba(255,255,255,0.24)] hover:shadow-[0_0_44px_rgba(255,255,255,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-state-change ease-state-change cursor-pointer">
+        <span class="font-bold tracking-wide" data-design-text-token="label-lg">เข้าสู่รายชื่อสมาชิก</span>
+        <span class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+
+    <!-- Bottom Hint -->
+    <div class="relative z-10 pb-gutter-xs bb-enter-4">
+      <p class="font-body text-body-sm text-on-surface-variant/80">
+        แตะที่หน้าจอเพื่อเริ่มเพลงทันที · กดปุ่มด้านบนเพื่อเข้าสู่เว็บ
+      </p>
     </div>
   </div>
 
@@ -866,7 +948,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Toast Container -->
   <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-gutter-sm pointer-events-none w-80 max-w-full px-gutter-md" aria-live="polite"></div>
 
-  <script data-stitch-original-script="abc64d7b76477222===../../images/default-avatar.gif">
+  <script data-stitch-original-script="fcc69aad9f997f60===../../images/default-avatar.gif">
     (function () {
       const STORAGE_KEY_V2 = "bangbath_2026_state_v2";
       const STORAGE_KEY_V1 = "bangbath_2026_state_v1";
@@ -876,7 +958,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const DB_STORE = "app_state";
       const ADMIN_SALT = "e11804d8a79c9373695c8aa314d5b853";
       const ADMIN_HASH = "6c5751fcf88002fafe69a3079378cbf6674d22969eea93b1608264f4919a45fc";
-      const DEFAULT_AVATAR = window.location.hostname.endsWith("github.io") ? "assets/default-avatar.gif" : "https://lh3.googleusercontent.com/aida/ALJJyrASP4JGtNDTrP2xjP0Mnuh5VTPArCHAAQ2VjaK5I39DQDycib2DLRXWKYT40WogUoJYfog5CZN1AkB59MydNIM5LHNHpBCMhA5ZIuad594Q2jRp-ghJ4wxrP9zKi-qIJHR56T7dZUeMil64lA3KvstkA5YwWb8isSV2BEw0aFMGLFw5XPwIg0HYhXvZNE-8yYzUEOOjnjnMaYdKDmCet3PE_4Ki9Wb9VLOr5G4BpSIBRHFbIWFsaDr-";
+      const DEFAULT_AVATAR = window.location.hostname.endsWith("github.io") ? "assets/default-avatar.gif" : "https://lh3.googleusercontent.com/aida/ALJJyrAFaIg_5e3DGaldkkQ7JJAGyCAlcZs5nfJlG3QwCmxfov1NfoSxpKZx24AfXI4-5Yn4S45AeBigsRVbT7Er418am7DwBy22LSdR6W8RDqpof3j96dTeavEEDHAAsINp-FrfdHL3v8eQp8yjfdTkwkwzBu5IpTTpJbQglDlFOMnirZSjf0WRCxbdixuSuteCrSxCS5eSzahTeSMwPBCzAgGS3sXqvZG344MUQEFCbrQxsDs98e52rPiA";
       const FALLBACK_AVATAR = DEFAULT_AVATAR;
 
       const RANKS = [
@@ -2425,6 +2507,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           bgmPreviewIcon.textContent = playing ? "pause" : "play_arrow";
           bgmPreviewLabel.textContent = playing ? "หยุด" : "ลองฟัง";
         }
+        const splashAudioBtn = document.getElementById("splashAudioBtn");
+        const splashEqBars = document.getElementById("splashEqBars");
+        const splashAudioIcon = document.getElementById("splashAudioIcon");
+        const splashAudioLabel = document.getElementById("splashAudioLabel");
+        if (splashAudioBtn && splashAudioIcon && splashAudioLabel) {
+          if (!hasUrl) {
+            splashAudioBtn.hidden = true;
+          } else {
+            splashAudioBtn.hidden = false;
+            if (playing && bgmVolume > 0) {
+              splashAudioBtn.classList.add("is-playing");
+              splashEqBars?.classList.add("is-playing");
+              splashAudioIcon.textContent = "graphic_eq";
+              splashAudioLabel.textContent = `NOW PLAYING · ${title}`;
+            } else if (!bgmUserMuted && bgmVolume > 0) {
+              splashAudioBtn.classList.remove("is-playing");
+              splashEqBars?.classList.remove("is-playing");
+              splashAudioIcon.textContent = "volume_up";
+              splashAudioLabel.textContent = `แตะเปิดเสียง · ${title}`;
+            } else {
+              splashAudioBtn.classList.remove("is-playing");
+              splashEqBars?.classList.remove("is-playing");
+              splashAudioIcon.textContent = "volume_off";
+              splashAudioLabel.textContent = `${title} (ปิดเสียง)`;
+            }
+          }
+        }
       }
 
       function updateScrubberUi() {
@@ -2963,7 +3072,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 renderMatches();
                 const bgmChanged = prevBgmUrl !== (state.bgm?.url || "");
                 syncBgmUi(bgmChanged);
-                if (bgmChanged && splashDismissed && !bgmUserMuted) startBgmPlayback(true);
+                if (bgmChanged && !bgmUserMuted) startBgmPlayback(true);
               }
               break;
             }
@@ -2988,6 +3097,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             syncBgmUi(true);
           }
         }
+        if (!bgmUserMuted && state.bgm?.url) startBgmPlayback(true);
         await fetchLatestRemoteData(localBest);
 
         setInterval(() => {
@@ -3000,29 +3110,201 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Welcome Splash Intro
       const welcomeSplash = document.getElementById("welcomeSplash");
       const enterSiteBtn = document.getElementById("enterSiteBtn");
+      const splashAudioBtn = document.getElementById("splashAudioBtn");
       let splashDismissed = false;
+      let stopLightning = null;
       const dismissSplash = () => {
         if (splashDismissed || !welcomeSplash) return;
         splashDismissed = true;
+        if (typeof stopLightning === "function") stopLightning();
         bgmUserMuted = false;
-        startBgmPlayback();
+        try {
+          if (!isBgmPlaying()) startBgmPlayback(false);
+        } catch {}
         welcomeSplash.classList.add("is-leaving");
         setTimeout(() => {
           welcomeSplash.hidden = true;
-        }, 520);
+          welcomeSplash.style.display = "none";
+        }, 320);
       };
       if (enterSiteBtn) enterSiteBtn.addEventListener("click", dismissSplash);
-      if (welcomeSplash) {
-        welcomeSplash.addEventListener("click", (e) => {
-          if (e.target === welcomeSplash) dismissSplash();
+      if (splashAudioBtn) {
+        splashAudioBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!state.bgm?.url) return;
+          if (isBgmPlaying() && bgmVolume > 0) {
+            bgmUserMuted = true;
+            pauseBgm();
+          } else {
+            bgmUserMuted = false;
+            if (bgmVolume === 0) applyBgmVolume(lastNonZeroBgmVol || 70);
+            startBgmPlayback(false);
+          }
         });
       }
+      if (welcomeSplash) {
+        welcomeSplash.addEventListener("click", (e) => {
+          if (e.target?.closest?.("#enterSiteBtn, #splashAudioBtn")) return;
+          if (!bgmUserMuted && state.bgm?.url && !isBgmPlaying()) {
+            startBgmPlayback(false);
+          }
+        });
+      }
+
+      // Stormy Monochrome Lightning Generator on Entrance Screen (lightweight iOS-safe)
+      (() => {
+        const canvas = document.getElementById("splashLightningCanvas");
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+        let activeBolts = [];
+        let rafId = null;
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function resizeCanvas() {
+          if (splashDismissed) return;
+          w = window.innerWidth || 390;
+          h = window.innerHeight || 844;
+          canvas.width = w;
+          canvas.height = h;
+        }
+
+        function buildJaggedSegment(x1, y1, x2, y2, displace) {
+          if (displace < 5) return [[x1, y1, x2, y2]];
+          const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+          const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace * 0.45;
+          return [
+            ...buildJaggedSegment(x1, y1, midX, midY, displace / 1.85),
+            ...buildJaggedSegment(midX, midY, x2, y2, displace / 1.85)
+          ];
+        }
+
+        function spawnStrike(originX = null) {
+          if (splashDismissed) return;
+          const startX = originX !== null ? originX : w * (0.14 + Math.random() * 0.72);
+          const startY = -10;
+          const endX = startX + (Math.random() - 0.5) * (w * 0.34);
+          const endY = h * (0.52 + Math.random() * 0.38);
+          const mainSegs = buildJaggedSegment(startX, startY, endX, endY, Math.min(w, 600) * 0.22);
+          const branchSegs = [];
+          const branchCount = 2 + Math.floor(Math.random() * 3);
+          for (let i = 0; i < branchCount; i++) {
+            const pick = mainSegs[Math.floor(mainSegs.length * (0.2 + Math.random() * 0.55))];
+            if (!pick) continue;
+            const bx = pick[0] + (Math.random() - 0.5) * (w * 0.28);
+            const by = pick[1] + h * (0.12 + Math.random() * 0.22);
+            branchSegs.push(...buildJaggedSegment(pick[0], pick[1], bx, by, 42));
+          }
+          activeBolts.push({ mainSegs, branchSegs, life: 1.0, decay: 0.055 + Math.random() * 0.025 });
+        }
+
+        function strokeSegments(segs) {
+          ctx.beginPath();
+          for (let i = 0; i < segs.length; i++) {
+            const s = segs[i];
+            ctx.moveTo(s[0], s[1]);
+            ctx.lineTo(s[2], s[3]);
+          }
+          ctx.stroke();
+        }
+
+        let strikeTimer = null;
+        function scheduleNextStrike() {
+          if (splashDismissed || reducedMotion) return;
+          strikeTimer = setTimeout(() => {
+            if (splashDismissed) return;
+            spawnStrike();
+            if (Math.random() < 0.42) {
+              setTimeout(() => {
+                if (!splashDismissed) {
+                  spawnStrike();
+                  if (!rafId) rafId = requestAnimationFrame(drawFrame);
+                }
+              }, 130 + Math.random() * 140);
+            }
+            if (!rafId) rafId = requestAnimationFrame(drawFrame);
+            scheduleNextStrike();
+          }, 1500 + Math.random() * 2100);
+        }
+
+        function drawFrame() {
+          if (splashDismissed) {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = null;
+            return;
+          }
+          ctx.clearRect(0, 0, w, h);
+          let maxLife = 0;
+          for (let i = 0; i < activeBolts.length; i++) {
+            if (activeBolts[i].life > maxLife) maxLife = activeBolts[i].life;
+          }
+          if (!reducedMotion && maxLife > 0.72) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${(maxLife - 0.72) * 0.45})`;
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          for (let i = activeBolts.length - 1; i >= 0; i--) {
+            const b = activeBolts[i];
+            const alpha = Math.max(0, b.life);
+
+            if (b.branchSegs.length) {
+              ctx.strokeStyle = `rgba(226, 232, 240, ${alpha * 0.22})`;
+              ctx.lineWidth = 4;
+              strokeSegments(b.branchSegs);
+
+              ctx.strokeStyle = `rgba(241, 245, 249, ${alpha * 0.72})`;
+              ctx.lineWidth = 1.25;
+              strokeSegments(b.branchSegs);
+            }
+
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.25})`;
+            ctx.lineWidth = 7;
+            strokeSegments(b.mainSegs);
+
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.96})`;
+            ctx.lineWidth = 2.4;
+            strokeSegments(b.mainSegs);
+
+            b.life -= b.decay;
+            if (b.life <= 0) activeBolts.splice(i, 1);
+          }
+
+          if (!reducedMotion && activeBolts.length > 0) {
+            rafId = requestAnimationFrame(drawFrame);
+          } else {
+            rafId = null;
+          }
+        }
+
+        stopLightning = () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          if (strikeTimer) clearTimeout(strikeTimer);
+          rafId = null;
+          strikeTimer = null;
+          activeBolts = [];
+          window.removeEventListener("resize", resizeCanvas);
+          ctx.clearRect(0, 0, w, h);
+        };
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+        spawnStrike(w * 0.72);
+        spawnStrike(w * 0.24);
+        if (reducedMotion) {
+          drawFrame();
+        } else {
+          rafId = requestAnimationFrame(drawFrame);
+          scheduleNextStrike();
+        }
+      })();
 
       // Pause when leaving/minimizing app or switching tabs, resume when returning
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
           pauseBgm();
-        } else if (splashDismissed && !bgmUserMuted && state.bgm?.url) {
+        } else if (!bgmUserMuted && state.bgm?.url) {
           startBgmPlayback(false);
         }
       });
@@ -3030,13 +3312,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         pauseBgm();
       });
       window.addEventListener("pageshow", () => {
-        if (!document.hidden && splashDismissed && !bgmUserMuted && state.bgm?.url) {
+        if (!document.hidden && !bgmUserMuted && state.bgm?.url) {
           startBgmPlayback(false);
         }
       });
       document.addEventListener("pointerdown", (e) => {
-        if (!splashDismissed || bgmUserMuted || isPreviewingFree || !state.bgm?.url || isBgmPlaying()) return;
-        if (e.target?.closest?.("#bgmFloatingPlayer, #bgmPreviewToggleBtn, #clearBgmBtn")) return;
+        if (bgmUserMuted || isPreviewingFree || !state.bgm?.url || isBgmPlaying()) return;
+        if (e.target?.closest?.("#bgmFloatingPlayer, #bgmPreviewToggleBtn, #clearBgmBtn, #splashAudioBtn")) return;
         startBgmPlayback(false);
       }, { passive: true });
 
